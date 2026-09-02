@@ -245,6 +245,30 @@ footer{padding:48px;border-top:1px solid var(--b);text-align:center}
 /* ===== UTILS ===== */
 @keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
+/* ===== CLÉO (mascote do hero) ===== */
+.hero-grid{position:relative;z-index:10;display:grid;grid-template-columns:minmax(0,300px) 1fr;align-items:center;gap:56px;max-width:1100px;width:100%;margin:0 auto}
+.hero-grid .hcont{max-width:640px;text-align:left;margin:0}
+.hero-grid .eyebrow,.hero-grid .hact,.hero-grid .hstats{justify-content:flex-start}
+.hero-grid .hsub{margin-left:0;margin-right:0}
+.cleo{position:relative;justify-self:center;--cleo-px:0px;--cleo-py:0px;opacity:0;animation:fu .9s .4s both}
+/* camada de parallax de mouse — transform isolada da flutuação/inclinação */
+.cleo-parallax{position:relative;transform:translate3d(var(--cleo-px),var(--cleo-py),0);transition:transform .3s ease-out;will-change:transform}
+/* inclinação (7s) e flutuação (6s) em elementos aninhados distintos, nunca somadas na mesma transform */
+.cleo-tilt{animation:cleo-tilt 7s ease-in-out infinite alternate;will-change:transform}
+.cleo-float{animation:cleo-float 6s ease-in-out infinite alternate;will-change:transform}
+.cleo-float img{display:block;width:260px;max-width:min(72vw,300px);height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 24px 48px rgba(108,99,255,.4))}
+/* glow de contato no chão — contra-fase da flutuação (mesma duração, 6s) */
+.cleo-glow{position:absolute;left:50%;bottom:-24px;width:70%;height:24px;border-radius:50%;background:#22D3EE;filter:blur(18px);transform:translateX(-50%) scaleX(1);opacity:.55;animation:cleo-glow 6s ease-in-out infinite alternate;will-change:transform,opacity;pointer-events:none}
+@keyframes cleo-float{0%{transform:translateY(10px)}100%{transform:translateY(-10px)}}
+@keyframes cleo-tilt{0%{transform:rotate(-2deg)}100%{transform:rotate(2deg)}}
+@keyframes cleo-glow{0%{transform:translateX(-50%) scaleX(1);opacity:.55}100%{transform:translateX(-50%) scaleX(.8);opacity:.3}}
+@media(prefers-reduced-motion:reduce){
+  .cleo{animation:none;opacity:1}
+  .cleo-parallax{transform:none!important;transition:none}
+  .cleo-tilt,.cleo-float,.cleo-glow{animation:none!important}
+  .cleo-glow{opacity:.4;transform:translateX(-50%) scaleX(.9)}
+}
+
 /* ===== RESPONSIVE ===== */
 @media(max-width:900px){
   .nav{padding:16px 24px}
@@ -255,6 +279,11 @@ footer{padding:48px;border-top:1px solid var(--b);text-align:center}
   .lead-sub{margin-left:auto;margin-right:auto}
   .lead-visual{min-height:300px;order:2}
   .hero{padding:100px 24px 60px}
+  .hero-grid{grid-template-columns:1fr;gap:36px;justify-items:center}
+  .hero-grid .hcont{text-align:center}
+  .hero-grid .eyebrow,.hero-grid .hact,.hero-grid .hstats{justify-content:center}
+  .hero-grid .hsub{margin-left:auto;margin-right:auto}
+  .cleo-float img{width:200px}
   .roles,.features,.flow{padding-left:24px;padding-right:24px}
   .rolegrid{grid-template-columns:repeat(2,1fr)}
   .fgrid{grid-template-columns:repeat(2,1fr)}
@@ -339,6 +368,17 @@ footer{padding:48px;border-top:1px solid var(--b);text-align:center}
 <!-- HERO -->
 <section class="hero" id="hero">
   <canvas id="ocanvas"></canvas>
+  <div class="hero-grid">
+  <div class="cleo" id="cleo">
+    <div class="cleo-parallax">
+      <div class="cleo-glow"></div>
+      <div class="cleo-tilt">
+        <div class="cleo-float">
+          <img src="public/cleo/01-hero/cleo-hero-acenando.png" alt="Cléo, o mascote do Classes Control, acenando" width="523" height="630" loading="eager"/>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="hcont">
     <div class="eyebrow">
       <span class="edot"></span>
@@ -363,6 +403,7 @@ footer{padding:48px;border-top:1px solid var(--b);text-align:center}
       <div class="sdiv"></div>
       <div class="stat"><span class="snum" data-t="4">0</span><span class="ssfx"></span><span class="slbl">Perfis de acesso</span></div>
     </div>
+  </div>
   </div>
   <div class="scrhint">
     <span>Explorar</span>
@@ -624,6 +665,43 @@ function bindHover(el){
   el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
 }
 document.querySelectorAll('a,button,input,.fc,.vp,.rc,.flow-step,.cta-image').forEach(bindHover);
+
+// ===== CLÉO — PARALLAX DE MOUSE =====
+(function () {
+  const cleo = document.getElementById('cleo');
+  if (!cleo) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 901px)'); // abaixo disso: layout empilhado, sem cursor
+  let frame = null, bound = false;
+
+  function onMove(e) {
+    if (frame) return;                        // throttle: no máximo 1 update por frame
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      const nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+      cleo.style.setProperty('--cleo-px', (nx * 12).toFixed(2) + 'px'); // no máx. ±12px em X
+      cleo.style.setProperty('--cleo-py', (ny * 8).toFixed(2) + 'px');  // no máx. ±8px em Y
+    });
+  }
+
+  function sync() {
+    const enable = desktop.matches && !reduce.matches;
+    if (enable && !bound) {
+      window.addEventListener('mousemove', onMove, { passive: true });
+      bound = true;
+    } else if (!enable && bound) {
+      window.removeEventListener('mousemove', onMove);
+      if (frame) { cancelAnimationFrame(frame); frame = null; }
+      cleo.style.removeProperty('--cleo-px');
+      cleo.style.removeProperty('--cleo-py');
+      bound = false;
+    }
+  }
+  sync();
+  desktop.addEventListener('change', sync);
+  reduce.addEventListener('change', sync);
+})();
 
 // ===== ORB CANVAS =====
 const cv = document.getElementById('ocanvas');
