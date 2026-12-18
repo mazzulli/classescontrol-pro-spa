@@ -4,899 +4,1120 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Classes Control — Gestão completa para escolas de idiomas</title>
-<meta name="description" content="Aulas, presença, financeiro e contratos com assinatura eletrônica em um só sistema. Fale agora no WhatsApp e agende uma demonstração do Classes Control."/>
+<meta name="description" content="Agenda, aulas, presença, mensalidades com boleto e Pix, repasse de professores e contratos com assinatura eletrônica em um só sistema. Agende uma demonstração gratuita pelo WhatsApp."/>
+<link rel="canonical" href="https://www.classescontrol.com.br/"/>
+<meta name="theme-color" content="#03030f"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Classes Control"/>
+<meta property="og:url" content="https://www.classescontrol.com.br/"/>
+<meta property="og:title" content="Classes Control — Sua escola +inteligente. Sua gestão +ágil."/>
+<meta property="og:description" content="Gestão completa para escolas de idiomas: agenda, presença, mensalidades com boleto e Pix, repasse de professores e contratos com assinatura eletrônica."/>
+<meta property="og:image" content="https://www.classescontrol.com.br/public/og-classescontrol.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="shortcut icon" href="/favicon.ico"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Classes Control",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web",
+  "url":"https://www.classescontrol.com.br/",
+  "description":"Software web de gestão para escolas de idiomas: agenda, aulas, presença, mensalidades com boleto e Pix, repasse de professores e contratos com assinatura eletrônica."
+}
+</script>
 <style>
 /* ===== TOKENS ===== */
 :root{
-  --bg: #03030f;
-  --bg-card: #0d0d24;
-  --bg-card-h: #111130;
-  --violet: #6c63ff;
-  --cyan: #00d4ff;
-  --magenta: #ff006e;
-  --pink: #ff5fa0;
-  --green: #4ade80;
-  --lime: #a3e635;
-  --wa: #25D366;
-  --gv: rgba(108,99,255,.4);
-  --gc: rgba(0,212,255,.3);
-  --t1: #f0f0ff;
-  --t2: rgba(240,240,255,.55);
-  --t3: rgba(240,240,255,.28);
-  --b: rgba(108,99,255,.15);
-  --bh: rgba(108,99,255,.45);
-  --fd: 'Space Grotesk',sans-serif;
-  --fb: 'Inter',sans-serif;
-  --r: 16px;
-  --rs: 10px;
-  --tr: .4s cubic-bezier(.16,1,.3,1);
+  --bg:#03030f;
+  --bg-card:#0d0d24;
+  --bg-card-h:#111130;
+  --violet:#6c63ff;
+  --cyan:#00d4ff;
+  --magenta:#ff006e;
+  --pink:#ff5fa0;
+  --green:#4ade80;
+  --lime:#a3e635;
+  --amber:#fbbf24;
+  --wa:#25D366;
+  --t1:#f0f0ff;
+  --t2:rgba(240,240,255,.62);
+  --t3:rgba(240,240,255,.34);
+  --b:rgba(108,99,255,.15);
+  --bh:rgba(108,99,255,.45);
+  --fd:'Space Grotesk',sans-serif;
+  --fb:'Inter',sans-serif;
+  --r:16px;
+  --rs:10px;
+  --tr:.4s cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t1);font-family:var(--fb);line-height:1.6;overflow-x:hidden;cursor:none}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--t1);font-family:var(--fb);line-height:1.6;overflow-x:hidden}
+@media(hover:hover) and (pointer:fine){body,a,button,summary{cursor:none}}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:2000;background:var(--violet);color:#fff;padding:10px 16px;border-radius:8px}
+.skip:focus{left:8px}
 
-/* ===== NOISE ===== */
+/* ===== NOISE / CURSOR ===== */
 .noise{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.025;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:180px}
-
-/* ===== CURSOR ===== */
-#cur{position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;box-shadow:0 0 16px var(--cyan),0 0 32px rgba(0,212,255,.25);mix-blend-mode:screen}
-#curt{position:fixed;width:38px;height:38px;border:1px solid rgba(108,99,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease,width .3s,height .3s,border-color .3s}
+#cur,#curt{display:none}
+@media(hover:hover) and (pointer:fine){
+  #cur{display:block;position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;box-shadow:0 0 16px var(--cyan),0 0 32px rgba(0,212,255,.25);mix-blend-mode:screen}
+  #curt{display:block;position:fixed;width:38px;height:38px;border:1px solid rgba(108,99,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease,width .3s,height .3s,border-color .3s}
+}
 body.ch #cur{width:18px;height:18px;background:var(--violet)}
 body.ch #curt{width:58px;height:58px;border-color:rgba(108,99,255,.9)}
 
 /* ===== NAV ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:linear-gradient(180deg,rgba(3,3,15,.96) 0%,transparent 100%);backdrop-filter:blur(12px)}
-.nlogo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.2rem;color:var(--t1);letter-spacing:-.02em}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 48px;transition:background .3s,padding .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(3,3,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 48px;border-bottom-color:var(--b)}
+.nlogo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.2rem;color:var(--t1);letter-spacing:-.02em;text-decoration:none}
 .nico{font-size:1.6rem;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px var(--violet))}
-.nlogo strong{color:var(--cyan)}
-.nbadge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-family:var(--fd);font-weight:600;letter-spacing:.03em;color:var(--cyan);border:1px solid rgba(0,212,255,.3);padding:9px 18px;border-radius:100px;background:rgba(0,212,255,.06);animation:bp 2.2s ease-in-out infinite;text-decoration:none;transition:var(--tr)}
+.nlogo strong,.flogo strong{color:var(--cyan)}
+.nlinks{display:flex;gap:28px;list-style:none}
+.nlinks a{font-family:var(--fd);font-size:.88rem;color:var(--t2);text-decoration:none;transition:color .2s}
+.nlinks a:hover{color:var(--t1)}
+.nright{display:flex;align-items:center;gap:12px}
+.nig{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:var(--cyan);border:1px solid rgba(0,212,255,.3);background:rgba(0,212,255,.06);transition:var(--tr)}
+.nig:hover{background:rgba(0,212,255,.14);border-color:rgba(0,212,255,.6);transform:translateY(-1px)}
+.nig svg{width:18px;height:18px}
+.nbadge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-family:var(--fd);font-weight:600;letter-spacing:.03em;color:var(--cyan);border:1px solid rgba(0,212,255,.3);padding:10px 18px;border-radius:100px;background:rgba(0,212,255,.06);animation:bp 2.2s ease-in-out infinite;text-decoration:none;transition:var(--tr)}
 .nbadge:hover{background:rgba(0,212,255,.14);border-color:rgba(0,212,255,.6);transform:translateY(-1px)}
 .nbadge svg{width:15px;height:15px}
 @keyframes bp{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}50%{box-shadow:0 0 0 7px rgba(0,212,255,.07)}}
 
-/* ===== LEAD / TOPO ===== */
-.lead{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:140px 48px 90px;
-  background:radial-gradient(ellipse 85% 80% at 100% 45%,rgba(74,52,180,.5),transparent 62%),
-             linear-gradient(115deg,#02020a 0%,#060622 44%,#0f0b38 70%,#1d1552 100%)}
-.lead::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background-image:linear-gradient(rgba(108,99,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,99,255,.05) 1px,transparent 1px);
-  background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000,transparent 75%)}
-.lead-grid{position:relative;z-index:5;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;max-width:1200px;margin:0 auto;width:100%}
-
-.lead-copy>*{opacity:0;animation:fu .8s forwards}
-.lead-eyebrow{animation-delay:.15s}
-.lead-brand{animation-delay:.25s}
-.lead-url{animation-delay:.32s}
-.lead-title{animation-delay:.42s}
-.lead-sub{animation-delay:.54s}
-.lead-cta{animation-delay:.66s}
-
-.lead-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin-bottom:22px}
-.lead-eyebrow .edot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
-.lead-brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.lead-hex{font-size:2.3rem;line-height:1;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px var(--violet))}
-.lead-wordmark{font-family:var(--fd);font-size:1.65rem;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
-.lead-wordmark b{color:var(--cyan)}
-.lead-url{font-family:var(--fd);font-size:.8rem;color:var(--t3);letter-spacing:.1em;margin-bottom:26px}
-.lead-title{font-family:var(--fd);font-size:clamp(2.5rem,5.8vw,4.6rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--t1);margin-bottom:22px}
-.lead-title .pl{color:var(--lime);margin:0 .06em 0 .12em}
-.lead-title .hl{color:var(--lime);text-shadow:0 0 34px rgba(163,230,53,.4)}
-.lead-sub{font-size:1.05rem;color:var(--t2);max-width:460px;line-height:1.7;margin-bottom:34px}
-.lead-cta{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
-.lead-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#04121f;font-family:var(--fd);font-weight:700;font-size:1rem;text-decoration:none;cursor:none;box-shadow:0 0 36px rgba(108,99,255,.5);transition:var(--tr)}
-.lead-btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,255,.55)}
-.lead-btn svg{width:20px;height:20px}
-.lead-btn .ar{transition:transform .3s}
-.lead-btn:hover .ar{transform:translateX(4px)}
-.lead-link{display:inline-flex;align-items:center;gap:6px;color:var(--t2);font-family:var(--fd);font-size:.9rem;text-decoration:none;cursor:none;transition:var(--tr)}
-.lead-link:hover{color:var(--t1)}
-
-.lead-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:380px;opacity:0;animation:fu 1s .5s forwards}
-.lead-visual::before{content:'';position:absolute;width:78%;aspect-ratio:1;background:radial-gradient(circle,rgba(108,99,255,.35),transparent 65%);filter:blur(28px);z-index:0}
-.laptop{position:relative;z-index:2;width:100%;max-width:540px}
-.laptop-screen{position:relative;border:9px solid #191926;border-bottom-width:6px;border-radius:16px;background:#05050f;aspect-ratio:16/10;overflow:hidden;box-shadow:0 44px 90px -24px rgba(16,8,54,.9),0 0 0 1px rgba(108,99,255,.22)}
-.laptop-base{width:118%;height:13px;margin-left:-9%;background:linear-gradient(#2b2b42,#14141d);border-radius:0 0 16px 16px;box-shadow:0 22px 40px rgba(0,0,0,.5)}
-.lead-phone{position:absolute;z-index:3;right:-4%;bottom:-12%;width:25%;max-width:140px;border-radius:22px;filter:drop-shadow(0 26px 46px rgba(108,99,255,.55))}
-
-/* screenshot dentro do notebook */
-.laptop-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
-
 /* ===== HERO ===== */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:120px 48px 80px}
-#ocanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hcont{position:relative;z-index:10;max-width:800px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-family:var(--fd);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin-bottom:24px;opacity:0;animation:fu .8s .3s forwards}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:130px 48px 90px;
+  background:radial-gradient(ellipse 80% 75% at 100% 45%,rgba(74,52,180,.42),transparent 62%),
+             linear-gradient(115deg,#02020a 0%,#060622 44%,#0f0b38 72%,#1a1349 100%)}
+#ocanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-grid{position:relative;z-index:5;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;max-width:1220px;margin:0 auto;width:100%}
+.hero-copy>*{opacity:0;animation:fu .8s forwards}
+.hero-copy>*:nth-child(1){animation-delay:.1s}
+.hero-copy>*:nth-child(2){animation-delay:.2s}
+.hero-copy>*:nth-child(3){animation-delay:.32s}
+.hero-copy>*:nth-child(4){animation-delay:.44s}
+.hero-copy>*:nth-child(5){animation-delay:.56s}
+.hero-copy>*:nth-child(6){animation-delay:.68s}
+.newpill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:100px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.07);font-family:var(--fd);font-size:.82rem;color:var(--t1);text-decoration:none;margin-bottom:22px;transition:var(--tr)}
+.newpill:hover{border-color:rgba(163,230,53,.7);background:rgba(163,230,53,.12)}
+.newpill b{background:var(--lime);color:#0b1503;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:100px}
+.newpill .ar{transition:transform .3s}
+.newpill:hover .ar{transform:translateX(3px)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin-bottom:18px}
 .edot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.htitle{font-family:var(--fd);font-size:clamp(2.4rem,5.5vw,4.6rem);font-weight:700;line-height:1.07;letter-spacing:-.03em;margin-bottom:24px;opacity:0;animation:fu .8s .5s forwards}
-.gt{background:linear-gradient(90deg,var(--violet),var(--cyan),var(--violet));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gs 4s linear infinite}
-@keyframes gs{0%{background-position:0% center}100%{background-position:200% center}}
-.hsub{font-size:1.05rem;color:var(--t2);max-width:600px;margin:0 auto 40px;line-height:1.75;opacity:0;animation:fu .8s .7s forwards}
-.hact{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:64px;opacity:0;animation:fu .8s .9s forwards}
-
-.btnp{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:linear-gradient(135deg,var(--violet),#8b5cf6);border:none;border-radius:var(--rs);color:#fff;font-family:var(--fd);font-size:.92rem;font-weight:600;cursor:none;transition:var(--tr);position:relative;overflow:hidden;box-shadow:0 0 28px rgba(108,99,255,.4);text-decoration:none}
-.btnp::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .3s}
-.btnp:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(108,99,255,.65)}
-.btnp:hover::before{opacity:1}
-.btnp svg{width:17px;height:17px;transition:transform .3s}
-.btnp:hover svg{transform:translateX(4px)}
-.btng{display:inline-flex;align-items:center;padding:14px 28px;border:1px solid var(--b);border-radius:var(--rs);color:var(--t2);font-family:var(--fd);font-size:.92rem;font-weight:500;text-decoration:none;cursor:none;transition:var(--tr)}
+.htitle{font-family:var(--fd);font-size:clamp(2.5rem,5.6vw,4.5rem);font-weight:700;line-height:1.04;letter-spacing:-.03em;margin-bottom:22px}
+.htitle .pl,.htitle .hl{color:var(--lime)}
+.htitle .hl{text-shadow:0 0 34px rgba(163,230,53,.4)}
+.hsub{font-size:1.08rem;color:var(--t2);max-width:520px;line-height:1.7;margin-bottom:32px}
+.hact{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:40px}
+.btnp{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#04121f;font-family:var(--fd);font-weight:700;font-size:1rem;text-decoration:none;box-shadow:0 0 36px rgba(108,99,255,.5);transition:var(--tr);border:0}
+.btnp:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,255,.55)}
+.btnp svg{width:20px;height:20px}
+.btnp .ar{transition:transform .3s}
+.btnp:hover .ar{transform:translateX(4px)}
+.btng{display:inline-flex;align-items:center;gap:8px;padding:16px 24px;border:1px solid var(--b);border-radius:12px;color:var(--t2);font-family:var(--fd);font-size:.95rem;font-weight:500;text-decoration:none;transition:var(--tr)}
 .btng:hover{border-color:var(--bh);color:var(--t1);background:rgba(108,99,255,.08)}
-
-.hstats{display:flex;align-items:center;justify-content:center;gap:40px;opacity:0;animation:fu .8s 1.1s forwards}
-.stat{text-align:center}
-.snum{font-family:var(--fd);font-size:2.1rem;font-weight:700;color:var(--cyan);text-shadow:0 0 20px rgba(0,212,255,.5)}
-.ssfx{font-family:var(--fd);font-size:1.2rem;color:var(--cyan);opacity:.7}
-.slbl{display:block;font-size:.76rem;color:var(--t3);letter-spacing:.04em;margin-top:4px;max-width:130px}
+.hstats{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.stat{min-width:90px}
+.snum{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--cyan);text-shadow:0 0 20px rgba(0,212,255,.5)}
+.ssfx{font-family:var(--fd);font-size:1.2rem;color:var(--cyan);opacity:.75}
+.slbl{display:block;font-size:.76rem;color:var(--t3);letter-spacing:.03em;margin-top:2px;max-width:140px;line-height:1.4}
 .sdiv{width:1px;height:40px;background:var(--b)}
 
-/* ===== SCROLL HINT ===== */
-.scrhint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;opacity:0;animation:fu 1s 1.5s forwards;z-index:10}
-.scrarr{width:1px;height:38px;background:linear-gradient(180deg,rgba(0,212,255,.6),transparent);animation:sl 2.2s ease-in-out infinite}
-@keyframes sl{0%{transform:scaleY(0);transform-origin:top;opacity:1}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom;opacity:0}}
+/* mockups */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:400px;opacity:0;animation:fu 1s .5s forwards}
+.hero-visual::before{content:'';position:absolute;width:80%;aspect-ratio:1;background:radial-gradient(circle,rgba(108,99,255,.35),transparent 65%);filter:blur(28px);z-index:0}
+.laptop{position:relative;z-index:2;width:100%;max-width:580px;transform:perspective(1600px) rotateY(-9deg) rotateX(3deg);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.hero-visual:hover .laptop{transform:perspective(1600px) rotateY(-3deg) rotateX(1deg)}
+.laptop-screen{position:relative;border:9px solid #191926;border-bottom-width:6px;border-radius:16px;background:#05050f;aspect-ratio:16/10;overflow:hidden;box-shadow:0 44px 90px -24px rgba(16,8,54,.9),0 0 0 1px rgba(108,99,255,.22)}
+.laptop-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.laptop-base{width:118%;height:13px;margin-left:-9%;background:linear-gradient(#2b2b42,#14141d);border-radius:0 0 16px 16px;box-shadow:0 22px 40px rgba(0,0,0,.5)}
+.phone{position:relative;border:7px solid #191926;border-radius:30px;background:#05050f;overflow:hidden;aspect-ratio:600/1298;box-shadow:0 30px 60px -10px rgba(16,8,54,.9),0 0 0 1px rgba(108,99,255,.3)}
+.phone::before{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:14px;border-radius:10px;background:#191926;z-index:2}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-visual .phone{position:absolute;z-index:3;right:-3%;bottom:-14%;width:24%;max-width:150px;animation:float 6s ease-in-out infinite alternate}
+@keyframes float{0%{transform:translateY(6px)}100%{transform:translateY(-8px)}}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(13,13,36,.92);border:1px solid var(--bh);box-shadow:0 14px 34px rgba(0,0,0,.45);font-family:var(--fd);font-size:.8rem;backdrop-filter:blur(8px)}
+.chip i{display:flex;width:28px;height:28px;border-radius:8px;align-items:center;justify-content:center;font-style:normal}
+.chip i svg{width:16px;height:16px}
+.chip small{display:block;color:var(--t3);font-size:.7rem;font-family:var(--fb)}
+.chip-pay{left:-4%;top:6%;animation:float 5s ease-in-out infinite alternate}
+.chip-pay i{background:rgba(74,222,128,.15);color:var(--green)}
+.chip-pix{left:6%;bottom:-4%;animation:float 7s ease-in-out infinite alternate-reverse}
+.chip-pix i{background:rgba(0,212,255,.14);color:var(--cyan)}
 
-/* ===== SECTION HEADER (shared) ===== */
-.shdr{text-align:center;margin-bottom:72px}
+/* ===== TICKER ===== */
+.ticker{position:relative;border-top:1px solid var(--b);border-bottom:1px solid var(--b);background:rgba(13,13,36,.6);overflow:hidden;padding:16px 0}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ttrack{display:flex;width:max-content;animation:tick 48s linear infinite}
+.ticker:hover .ttrack{animation-play-state:paused}
+.titem{display:flex;align-items:center;gap:12px;padding:0 26px;font-family:var(--fd);font-size:.92rem;color:var(--t2);white-space:nowrap}
+.titem b{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#0b1503;background:var(--lime);padding:3px 8px;border-radius:100px}
+.titem::after{content:'⬡';margin-left:26px;color:var(--violet);opacity:.6}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== SECTIONS ===== */
+.sec{padding:110px 48px;max-width:1220px;margin:0 auto}
+.shdr{text-align:center;margin-bottom:64px}
 .slbl-tag{display:inline-block;font-size:.73rem;font-family:var(--fd);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:16px;position:relative}
 .slbl-tag::before,.slbl-tag::after{content:'';position:absolute;top:50%;width:28px;height:1px;background:var(--violet);opacity:.5}
 .slbl-tag::before{right:calc(100% + 10px)}
 .slbl-tag::after{left:calc(100% + 10px)}
-.shdr h2{font-family:var(--fd);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.14}
-.shdr p{color:var(--t2);max-width:560px;margin:18px auto 0;font-size:.98rem;line-height:1.75}
+.slbl-tag.new{color:var(--lime)}
+.slbl-tag.new::before,.slbl-tag.new::after{background:var(--lime)}
+.shdr h2,.h2{font-family:var(--fd);font-size:clamp(1.9rem,3.6vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+.shdr p{color:var(--t2);max-width:620px;margin:18px auto 0;font-size:1rem;line-height:1.75}
+.gt{background:linear-gradient(90deg,var(--violet),var(--cyan),var(--violet));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gs 4s linear infinite}
+@keyframes gs{0%{background-position:0% center}100%{background-position:200% center}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:none}
+.ntag{display:inline-block;font-family:var(--fd);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0b1503;background:var(--lime);padding:2px 7px;border-radius:100px;vertical-align:middle;margin-left:6px}
 
-/* ===== PERFIS (roles) ===== */
-.roles{padding:100px 48px 40px;max-width:1200px;margin:0 auto}
-.rolegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.rc{background:var(--bg-card);border:1px solid var(--b);border-top:3px solid transparent;border-radius:var(--r);padding:26px;opacity:0;transform:translateY(24px);transition:var(--tr)}
-.rc.vis{opacity:1;transform:translateY(0)}
+/* browser frame */
+.shot{position:relative;border-radius:14px;border:1px solid var(--bh);background:#0b0b1e;overflow:hidden;box-shadow:0 40px 80px -30px rgba(16,8,54,.95),0 0 60px -20px rgba(108,99,255,.35)}
+.shot-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#11112a;border-bottom:1px solid var(--b)}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:#2c2c48}
+.shot-bar i:nth-child(1){background:#ff5f57}.shot-bar i:nth-child(2){background:#febc2e}.shot-bar i:nth-child(3){background:#28c840}
+.shot-bar span{flex:1;margin-left:10px;padding:4px 12px;border-radius:6px;background:rgba(255,255,255,.04);font-size:.7rem;color:var(--t3);font-family:var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+
+/* ===== ANTES x DEPOIS ===== */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:stretch}
+.bacard{border-radius:var(--r);padding:34px;border:1px solid var(--b);background:var(--bg-card)}
+.bacard h3{font-family:var(--fd);font-size:1.15rem;margin-bottom:6px}
+.bacard>p{font-size:.85rem;color:var(--t3);margin-bottom:22px}
+.bacard ul{list-style:none;display:grid;gap:14px}
+.bacard li{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;color:var(--t2);line-height:1.5}
+.bacard li svg{flex:0 0 20px;width:20px;height:20px;margin-top:1px}
+.before{border-color:rgba(255,0,110,.22);background:linear-gradient(160deg,rgba(255,0,110,.05),var(--bg-card) 60%)}
+.before h3{color:var(--pink)}
+.before li svg{color:var(--magenta)}
+.before li{text-decoration:line-through;text-decoration-color:rgba(255,0,110,.35)}
+.after{border-color:rgba(74,222,128,.3);background:linear-gradient(160deg,rgba(74,222,128,.07),var(--bg-card) 60%)}
+.after h3{color:var(--green)}
+.after li{color:var(--t1)}
+.after li svg{color:var(--green)}
+.baarrow{display:flex;align-items:center;justify-content:center}
+.baarrow span{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 0 30px rgba(108,99,255,.5);color:#fff}
+.baarrow svg{width:24px;height:24px}
+
+/* ===== FINANCEIRO ===== */
+.fin{position:relative}
+.fin::before{content:'';position:absolute;inset:0 -48px;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(108,99,255,.09),transparent 70%);pointer-events:none;z-index:-1}
+.cycle{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:70px}
+.cycle::before{content:'';position:absolute;top:27px;left:10%;right:10%;height:2px;background:var(--b)}
+.cycle .cline{position:absolute;top:27px;left:10%;height:2px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--green));box-shadow:0 0 12px rgba(0,212,255,.6);transition:width 2.4s cubic-bezier(.65,0,.35,1)}
+.cycle.vis .cline{width:80%}
+.cstep{position:relative;text-align:center;padding:0 6px}
+.cdot{position:relative;z-index:2;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg-card);border:1px solid var(--bh);color:var(--t3);transition:all .5s}
+.cdot svg{width:24px;height:24px}
+.cycle.vis .cstep .cdot{color:#fff;background:linear-gradient(135deg,var(--violet),var(--cyan));border-color:transparent;box-shadow:0 0 24px rgba(108,99,255,.55)}
+.cycle.vis .cstep:last-child .cdot{background:linear-gradient(135deg,#16a34a,var(--green));box-shadow:0 0 24px rgba(74,222,128,.55)}
+.cycle.vis .cstep:nth-child(2) .cdot{transition-delay:.1s}
+.cycle.vis .cstep:nth-child(3) .cdot{transition-delay:.6s}
+.cycle.vis .cstep:nth-child(4) .cdot{transition-delay:1.1s}
+.cycle.vis .cstep:nth-child(5) .cdot{transition-delay:1.6s}
+.cycle.vis .cstep:nth-child(6) .cdot{transition-delay:2.1s}
+.cstep h4{font-family:var(--fd);font-size:.95rem;margin-bottom:6px}
+.cstep p{font-size:.8rem;color:var(--t2);line-height:1.55}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.split.rev{grid-template-columns:1.15fr 1fr}
+.split.rev .split-copy{order:2}
+.split-copy h3{font-family:var(--fd);font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+.split-copy>p{color:var(--t2);margin-bottom:24px;line-height:1.75}
+.checks{list-style:none;display:grid;gap:13px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;color:var(--t2);line-height:1.55}
+.checks li strong{color:var(--t1);font-weight:600}
+.checks li svg{flex:0 0 20px;width:20px;height:20px;color:var(--cyan);margin-top:2px}
+.banks{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.banks span{font-family:var(--fd);font-size:.78rem;padding:7px 14px;border-radius:100px;border:1px solid var(--b);color:var(--t2);background:rgba(255,255,255,.02)}
+.fin-sub{margin-top:110px}
+.statuses{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 24px}
+.statuses span{font-family:var(--fd);font-size:.78rem;padding:6px 12px;border-radius:8px;border:1px solid var(--b);background:var(--bg-card)}
+.statuses span:last-child{color:var(--green);border-color:rgba(74,222,128,.4)}
+.statuses svg{width:14px;height:14px;color:var(--t3)}
+
+/* ===== RECURSOS (tabs) ===== */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.tab{font-family:var(--fd);font-size:.9rem;font-weight:500;padding:11px 20px;border-radius:100px;border:1px solid var(--b);background:transparent;color:var(--t2);transition:var(--tr)}
+.tab:hover{color:var(--t1);border-color:var(--bh)}
+.tab[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,var(--violet),#8b5cf6);border-color:transparent;box-shadow:0 0 24px rgba(108,99,255,.45)}
+.tpanel{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;animation:fu .5s both}
+.tpanel[hidden]{display:none}
+.tlist{list-style:none;display:grid;gap:12px}
+.tlist li{padding:16px 18px;border-radius:12px;border:1px solid var(--b);background:var(--bg-card);transition:var(--tr)}
+.tlist li:hover{border-color:var(--bh);background:var(--bg-card-h);transform:translateX(4px)}
+.tlist h4{font-family:var(--fd);font-size:.98rem;margin-bottom:4px}
+.tlist p{font-size:.84rem;color:var(--t2);line-height:1.6}
+
+/* ===== PERFIS ===== */
+.rolegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rc{position:relative;background:var(--bg-card);border:1px solid var(--b);border-radius:var(--r);padding:28px;overflow:hidden;transition:var(--tr)}
+.rc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
 .rc:hover{border-color:var(--bh);background:var(--bg-card-h);transform:translateY(-4px)}
-.rc-op{border-top-color:var(--cyan)}
-.rc-adm{border-top-color:var(--violet)}
-.rc-prof{border-top-color:var(--pink)}
-.rc-alu{border-top-color:var(--green)}
-.rc-tag{display:inline-block;font-size:.66rem;font-family:var(--fd);font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:14px}
-.rc-op .rc-tag{color:var(--cyan);background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25)}
-.rc-adm .rc-tag{color:var(--violet);background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.28)}
-.rc-prof .rc-tag{color:var(--pink);background:rgba(255,0,110,.1);border:1px solid rgba(255,0,110,.25)}
-.rc-alu .rc-tag{color:var(--green);background:rgba(22,163,74,.14);border:1px solid rgba(22,163,74,.3)}
-.rc h3{font-family:var(--fd);font-size:1rem;font-weight:600;margin-bottom:10px}
-.rc p{font-size:.85rem;color:var(--t2);line-height:1.7}
+.rc-tag{display:inline-block;font-size:.66rem;font-family:var(--fd);font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:14px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.rc h3{font-family:var(--fd);font-size:1.08rem;margin-bottom:4px}
+.rc .quote{font-family:var(--fd);font-size:.88rem;color:var(--c);margin-bottom:14px}
+.rc ul{list-style:none;display:grid;gap:7px}
+.rc li{font-size:.84rem;color:var(--t2);padding-left:16px;position:relative;line-height:1.55}
+.rc li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.7}
 
-/* ===== FEATURES ===== */
-.features{padding:100px 48px 120px;max-width:1200px;margin:0 auto}
-.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.fc{position:relative;padding:32px;background:var(--bg-card);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;transition:var(--tr);opacity:0;transform:translateY(32px)}
-.fc.vis{opacity:1;transform:translateY(0)}
-.fc:hover{border-color:var(--bh);background:var(--bg-card-h);transform:translateY(-6px)}
-.fc.feat{border-color:rgba(108,99,255,.5);background:linear-gradient(135deg,rgba(108,99,255,.08),rgba(0,212,255,.04))}
-.fbadge{display:inline-block;font-size:.68rem;font-family:var(--fd);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);padding:4px 10px;border-radius:100px;margin-bottom:20px}
-.ficon{width:46px;height:46px;margin-bottom:20px;color:var(--violet);transition:color .3s,filter .3s}
-.fc:hover .ficon{color:var(--cyan);filter:drop-shadow(0 0 8px var(--cyan))}
-.ficon svg{width:100%;height:100%}
-.fc h3{font-family:var(--fd);font-size:1.08rem;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
-.fc p{font-size:.88rem;color:var(--t2);line-height:1.75}
-.fglow{position:absolute;bottom:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(108,99,255,.15),transparent 70%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s}
-.fc:hover .fglow{opacity:1}
+/* ===== FLUXO ===== */
+.flow-steps{display:flex;flex-wrap:wrap;justify-content:center}
+.flow-step{flex:1;min-width:170px;max-width:220px;text-align:center;padding:0 10px;position:relative}
+.flow-num{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;margin:0 auto 16px;box-shadow:0 0 20px rgba(108,99,255,.4);position:relative;z-index:2}
+.flow-step:not(:last-child)::after{content:'';position:absolute;top:23px;left:calc(50% + 30px);right:calc(-50% + 30px);height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));opacity:.35}
+.flow-step h4{font-family:var(--fd);font-size:.95rem;margin-bottom:8px}
+.flow-step p{font-size:.82rem;color:var(--t2);line-height:1.6}
 
-/* ===== FLUXO (workflow) ===== */
-.flow{padding:100px 48px;max-width:1120px;margin:0 auto}
-.flow-steps{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
-.flow-step{flex:1;min-width:170px;max-width:210px;text-align:center;padding:0 10px;position:relative;opacity:0;transform:translateY(20px);transition:var(--tr)}
-.flow-step.vis{opacity:1;transform:translateY(0)}
-.flow-num{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:1rem;color:#fff;margin:0 auto 16px;box-shadow:0 0 20px rgba(108,99,255,.4);position:relative;z-index:2}
-.flow-step:not(:last-child)::after{content:'';position:absolute;top:23px;left:calc(50% + 30px);right:calc(-50% + 30px);height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));opacity:.35;z-index:1}
-.flow-step h4{font-family:var(--fd);font-size:.92rem;font-weight:600;margin-bottom:8px}
-.flow-step p{font-size:.8rem;color:var(--t2);line-height:1.6}
+/* ===== COMECE RÁPIDO ===== */
+.start{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center}
+.sgrid{display:grid;gap:16px}
+.scard{display:flex;gap:18px;padding:22px 24px;border-radius:var(--r);border:1px solid var(--b);background:var(--bg-card);transition:var(--tr)}
+.scard:hover{border-color:var(--bh);transform:translateX(4px)}
+.scard .n{flex:0 0 42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:var(--cyan);background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25)}
+.scard h4{font-family:var(--fd);font-size:1rem;margin-bottom:4px}
+.scard p{font-size:.86rem;color:var(--t2);line-height:1.6}
+.start-phone{display:flex;justify-content:center;position:relative}
+.start-phone::before{content:'';position:absolute;width:90%;aspect-ratio:1;top:20%;background:radial-gradient(circle,rgba(0,212,255,.22),transparent 65%);filter:blur(30px)}
+.start-phone .phone{width:260px;transform:rotate(4deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.start-phone:hover .phone{transform:rotate(0) scale(1.03)}
 
-/* ===== VISION / PILARES ===== */
-.vision{position:relative;padding:120px 48px;overflow:hidden;text-align:center}
-.vision::before,.vision::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--cyan),var(--violet),transparent);opacity:.45}
-.vision::before{top:0}
-.vision::after{bottom:0}
-.vbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(108,99,255,.07),transparent 70%);pointer-events:none}
-.vcont{position:relative;z-index:2;max-width:700px;margin:0 auto}
-.vcont h2{font-family:var(--fd);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.14;margin-bottom:20px}
-.vcont>p{font-size:1rem;color:var(--t2);line-height:1.8;margin-bottom:56px}
-.vpillars{display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
-.vp{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(20px);transition:var(--tr);max-width:140px}
-.vp.vis{opacity:1;transform:translateY(0)}
-.vpico{width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:var(--bg-card);border:1px solid var(--b);border-radius:var(--rs);transition:var(--tr);color:var(--violet)}
-.vpico svg{width:26px;height:26px}
-.vp:hover .vpico{border-color:var(--bh);background:rgba(108,99,255,.1);box-shadow:0 0 20px rgba(108,99,255,.2);transform:scale(1.1);color:var(--cyan);filter:drop-shadow(0 0 8px var(--cyan))}
-.vp span{font-family:var(--fd);font-size:.82rem;font-weight:600;color:var(--t2);letter-spacing:.04em}
+/* ===== DEPOIMENTOS ===== */
+.tgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:stretch}
+.tcard{position:relative;padding:40px;border-radius:20px;border:1px solid var(--bh);background:linear-gradient(150deg,rgba(108,99,255,.12),var(--bg-card) 55%);overflow:hidden;display:flex;flex-direction:column}
+.tcard::before{content:'“';position:absolute;top:-30px;right:20px;font-family:Georgia,serif;font-size:11rem;line-height:1;color:rgba(108,99,255,.16)}
+.stars{display:flex;gap:3px;color:var(--amber);margin-bottom:18px}
+.stars svg{width:18px;height:18px}
+.tcard blockquote{font-size:1.02rem;line-height:1.8;color:var(--t1);margin-bottom:28px;flex:1;position:relative}
+.tcard blockquote strong{color:var(--cyan);font-weight:600}
+.tauthor{display:flex;align-items:center;gap:14px}
+.tav{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;background:linear-gradient(135deg,var(--violet),var(--cyan));flex:0 0 48px}
+.tauthor b{display:block;font-family:var(--fd);font-size:.95rem}
+.tauthor span{font-size:.82rem;color:var(--t3)}
 
-/* ===== CTA FINAL (demo / whatsapp) ===== */
-.cta-final{padding:120px 48px;position:relative;overflow:hidden}
-.cta-grid{display:flex;align-items:center;justify-content:center;gap:64px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
-.dcont{max-width:480px;flex:1 1 380px;text-align:left}
+/* ===== SEGURANÇA ===== */
+.secgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.seci{display:flex;gap:16px;padding:22px;border-radius:var(--r);border:1px solid var(--b);background:var(--bg-card);transition:var(--tr)}
+.seci:hover{border-color:var(--bh)}
+.seci .ic{flex:0 0 44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--violet);background:rgba(108,99,255,.1);border:1px solid var(--b)}
+.seci .ic svg{width:22px;height:22px}
+.seci h4{font-family:var(--fd);font-size:.95rem;margin-bottom:4px}
+.seci p{font-size:.83rem;color:var(--t2);line-height:1.55}
+
+/* ===== FAQ ===== */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{border:1px solid var(--b);border-radius:14px;background:var(--bg-card);transition:border-color .3s}
+.faq details[open]{border-color:var(--bh);background:var(--bg-card-h)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:var(--fd);font-size:1rem;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--b);color:var(--cyan);font-size:1.1rem;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;color:var(--t2);font-size:.93rem;line-height:1.75}
+
+/* ===== CTA FINAL ===== */
+.cta-final{position:relative;padding:120px 48px;overflow:hidden}
+.cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 50%,rgba(108,99,255,.18),transparent 70%);pointer-events:none}
+.cta-final::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--cyan),var(--violet),transparent);opacity:.45}
+.cta-grid{position:relative;display:flex;align-items:center;justify-content:center;gap:64px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.dcont{max-width:520px;flex:1 1 380px}
 .dcont h2{font-family:var(--fd);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
-.dcont>p{color:var(--t2);margin-bottom:40px;font-size:1rem;line-height:1.75}
-.wa-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 36px;background:var(--wa);border-radius:var(--rs);color:#04140b;font-family:var(--fd);font-weight:700;font-size:1rem;box-shadow:0 0 30px rgba(37,211,102,.4);transition:var(--tr);cursor:none;text-decoration:none}
+.dcont>p{color:var(--t2);margin-bottom:34px;font-size:1.02rem;line-height:1.75}
+.wa-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 36px;background:var(--wa);border-radius:var(--rs);color:#04140b;font-family:var(--fd);font-weight:700;font-size:1rem;box-shadow:0 0 30px rgba(37,211,102,.4);transition:var(--tr);text-decoration:none}
 .wa-btn:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(37,211,102,.6)}
 .wa-btn svg{width:22px;height:22px}
-.cta-phone{margin-top:22px;font-size:.85rem;color:var(--t3);font-family:var(--fd);letter-spacing:.02em}
-.cta-image{flex:0 1 300px;display:flex;justify-content:center;perspective:1200px;opacity:0;transform:translateY(24px);transition:var(--tr)}
-.cta-image.vis{opacity:1;transform:translateY(0)}
-.cta-image img{width:100%;max-width:280px;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(108,99,255,.4));transition:transform .7s cubic-bezier(.16,1,.3,1);transform:rotate(-6deg);cursor:none}
-.cta-image:hover img{transform:rotate(5deg) rotateY(20deg) scale(1.06)}
+.cta-phone{margin-top:20px;font-size:.86rem;color:var(--t3);font-family:var(--fd)}
+.cleo{position:relative;justify-self:center;--cleo-px:0px;--cleo-py:0px}
+.cleo-parallax{position:relative;transform:translate3d(var(--cleo-px),var(--cleo-py),0);transition:transform .3s ease-out;will-change:transform}
+.cleo-tilt{animation:cleo-tilt 7s ease-in-out infinite alternate}
+.cleo-float{animation:cleo-float 6s ease-in-out infinite alternate}
+.cleo-float img{display:block;width:280px;max-width:min(70vw,300px);height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 24px 48px rgba(108,99,255,.4))}
+.cleo-glow{position:absolute;left:50%;bottom:-24px;width:70%;height:24px;border-radius:50%;background:#22D3EE;filter:blur(18px);transform:translateX(-50%);opacity:.55;animation:cleo-glow 6s ease-in-out infinite alternate;pointer-events:none}
+.cleo-bubble{position:absolute;top:-14%;right:-26%;z-index:3;max-width:190px;padding:12px 16px;border-radius:16px 16px 16px 4px;background:#fff;color:#14132b;font-family:var(--fd);font-size:.84rem;font-weight:500;line-height:1.4;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+@keyframes cleo-float{0%{transform:translateY(10px)}100%{transform:translateY(-10px)}}
+@keyframes cleo-tilt{0%{transform:rotate(-2deg)}100%{transform:rotate(2deg)}}
+@keyframes cleo-glow{0%{transform:translateX(-50%) scaleX(1);opacity:.55}100%{transform:translateX(-50%) scaleX(.8);opacity:.3}}
 
 /* ===== FLOATING WHATSAPP ===== */
-.fab-wa{position:fixed;right:24px;bottom:24px;z-index:500;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(37,211,102,.5);cursor:none;transition:transform .3s;text-decoration:none}
+.fab-wa{position:fixed;right:24px;bottom:24px;z-index:500;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(37,211,102,.5);transition:transform .3s;text-decoration:none}
 .fab-wa:hover{transform:scale(1.08)}
 .fab-wa svg{width:28px;height:28px;color:#04140b}
 .fab-wa::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:fabpulse 2.2s ease-out infinite;pointer-events:none}
 @keyframes fabpulse{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.5);opacity:0}}
 
 /* ===== FOOTER ===== */
-footer{padding:48px;border-top:1px solid var(--b);text-align:center}
-.flogo{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.1rem;margin-bottom:12px}
-.fcontact{font-family:var(--fd);font-size:.88rem;margin-bottom:8px}
+footer{padding:56px 48px 40px;border-top:1px solid var(--b);text-align:center}
+.flogo{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.1rem;margin-bottom:8px}
+.ftag{font-family:var(--fd);font-size:.88rem;color:var(--t2);margin-bottom:18px}
+.fcontact{font-family:var(--fd);font-size:.9rem;margin-bottom:14px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 0}
 .fcontact a{color:var(--cyan);text-decoration:none}
 .fcontact a:hover{text-decoration:underline}
+.fsep{color:var(--t3);margin:0 12px}
+.fig{display:inline-flex;align-items:center;gap:6px}
+.fig svg{width:16px;height:16px}
+.flegal{font-size:.8rem;margin-bottom:10px}
+.flegal a{color:var(--t2);text-decoration:none}
+.flegal a:hover{color:var(--t1);text-decoration:underline}
 .fcopy{font-size:.78rem;color:var(--t3)}
 
-/* ===== UTILS ===== */
 @keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-/* ===== CLÉO (mascote do hero) ===== */
-.hero-grid{position:relative;z-index:10;display:grid;grid-template-columns:minmax(0,300px) 1fr;align-items:center;gap:56px;max-width:1100px;width:100%;margin:0 auto}
-.hero-grid .hcont{max-width:640px;text-align:left;margin:0}
-.hero-grid .eyebrow,.hero-grid .hact,.hero-grid .hstats{justify-content:flex-start}
-.hero-grid .hsub{margin-left:0;margin-right:0}
-.cleo{position:relative;justify-self:center;--cleo-px:0px;--cleo-py:0px;opacity:0;animation:fu .9s .4s both}
-/* camada de parallax de mouse — transform isolada da flutuação/inclinação */
-.cleo-parallax{position:relative;transform:translate3d(var(--cleo-px),var(--cleo-py),0);transition:transform .3s ease-out;will-change:transform}
-/* inclinação (7s) e flutuação (6s) em elementos aninhados distintos, nunca somadas na mesma transform */
-.cleo-tilt{animation:cleo-tilt 7s ease-in-out infinite alternate;will-change:transform}
-.cleo-float{animation:cleo-float 6s ease-in-out infinite alternate;will-change:transform}
-.cleo-float img{display:block;width:260px;max-width:min(72vw,300px);height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 24px 48px rgba(108,99,255,.4))}
-/* glow de contato no chão — contra-fase da flutuação (mesma duração, 6s) */
-.cleo-glow{position:absolute;left:50%;bottom:-24px;width:70%;height:24px;border-radius:50%;background:#22D3EE;filter:blur(18px);transform:translateX(-50%) scaleX(1);opacity:.55;animation:cleo-glow 6s ease-in-out infinite alternate;will-change:transform,opacity;pointer-events:none}
-@keyframes cleo-float{0%{transform:translateY(10px)}100%{transform:translateY(-10px)}}
-@keyframes cleo-tilt{0%{transform:rotate(-2deg)}100%{transform:rotate(2deg)}}
-@keyframes cleo-glow{0%{transform:translateX(-50%) scaleX(1);opacity:.55}100%{transform:translateX(-50%) scaleX(.8);opacity:.3}}
-@media(prefers-reduced-motion:reduce){
-  .cleo{animation:none;opacity:1}
-  .cleo-parallax{transform:none!important;transition:none}
-  .cleo-tilt,.cleo-float,.cleo-glow{animation:none!important}
-  .cleo-glow{opacity:.4;transform:translateX(-50%) scaleX(.9)}
-}
-
 /* ===== RESPONSIVE ===== */
+@media(max-width:1080px){
+  .nlinks{display:none}
+  .secgrid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:900px){
-  .nav{padding:16px 24px}
-  .lead{padding:120px 24px 70px;min-height:auto}
-  .lead-grid{grid-template-columns:1fr;gap:44px;text-align:center}
-  .lead-eyebrow,.lead-brand{width:fit-content;margin-left:auto;margin-right:auto}
-  .lead-cta{justify-content:center}
-  .lead-sub{margin-left:auto;margin-right:auto}
-  .lead-visual{min-height:300px;order:2}
-  .hero{padding:100px 24px 60px}
-  .hero-grid{grid-template-columns:1fr;gap:36px;justify-items:center}
-  .hero-grid .hcont{text-align:center}
-  .hero-grid .eyebrow,.hero-grid .hact,.hero-grid .hstats{justify-content:center}
-  .hero-grid .hsub{margin-left:auto;margin-right:auto}
-  .cleo-float img{width:200px}
-  .roles,.features,.flow{padding-left:24px;padding-right:24px}
+  .nav,.nav.scrolled{padding:14px 24px}
+  .hero{padding:110px 24px 80px;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;gap:56px;text-align:center}
+  .hero-copy .eyebrow,.hact,.hstats{justify-content:center}
+  .hsub{margin-left:auto;margin-right:auto}
+  .hero-visual{min-height:300px}
+  .chip-pay{left:0}
+  .sec{padding:84px 24px}
+  .ba{grid-template-columns:1fr}
+  .baarrow span{transform:rotate(90deg)}
+  .cycle{grid-template-columns:1fr;gap:22px;max-width:420px;margin-left:auto;margin-right:auto}
+  .cycle::before,.cycle .cline{display:none}
+  .cstep{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;text-align:left;align-items:center}
+  .cstep .cdot{grid-row:span 2;margin:0}
+  .split,.split.rev,.tpanel,.start,.tgrid{grid-template-columns:1fr;gap:36px}
+  .split.rev .split-copy{order:0}
+  .fin-sub{margin-top:80px}
   .rolegrid{grid-template-columns:repeat(2,1fr)}
-  .fgrid{grid-template-columns:repeat(2,1fr)}
-  .vision,.cta-final,footer{padding:80px 24px}
-  .hstats{gap:24px}
-  .flow-step{flex:0 0 100%;max-width:340px}
+  .flow-step{flex:0 0 100%;max-width:340px;margin-bottom:26px}
   .flow-step:not(:last-child)::after{display:none}
-  .cta-grid{flex-direction:column;text-align:center}
-  .dcont{text-align:center;max-width:520px}
+  .cta-final{padding:84px 24px}
+  .cta-grid{flex-direction:column-reverse;text-align:center;gap:48px}
+  .cleo-bubble{right:-4%;top:-10%}
+  footer{padding:48px 24px 100px}
 }
 @media(max-width:600px){
-  .nbadge{padding:12px;border-radius:50%;line-height:0}
+  .nbadge{padding:11px;border-radius:50%;line-height:0}
   .nbadge .nbadge-txt{display:none}
-  .lead{padding:104px 20px 60px}
-  .lead-cta{flex-direction:column;gap:14px}
-  .lead-btn{width:100%;justify-content:center}
-  .lead-phone{right:0;bottom:-16%;width:28%;border-radius:0}
-  .rolegrid{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr}
-  .hstats{gap:16px}
+  .hact{flex-direction:column}
+  .btnp,.btng{width:100%;justify-content:center}
+  .hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat{min-width:0}
+  .snum{font-size:1.7rem}
+  .slbl{margin:2px auto 0}
   .sdiv{display:none}
-  .vpillars{gap:24px}
-  .fab-wa{right:16px;bottom:16px;width:52px;height:52px}
-  .fab-wa svg{width:24px;height:24px}
+  .chip{font-size:.72rem;padding:8px 10px}
+  .chip i{width:24px;height:24px}
+  .rolegrid,.secgrid{grid-template-columns:1fr}
+  .bacard,.tcard{padding:26px}
+  .tab{font-size:.82rem;padding:9px 14px}
+  .start-phone .phone{width:220px}
+  .fab-wa{right:16px;bottom:16px;width:54px;height:54px}
+  .fab-wa svg{width:25px;height:25px}
+  .wa-btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ttrack{animation:none}
+  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="noise"></div>
 <div id="cur"></div>
 <div id="curt"></div>
 
+<!-- SVG sprite (ícones reutilizados) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.8 2.8L16.5 9"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8L12 2.5z"/></symbol>
+</svg>
+
 <!-- NAV -->
-<nav class="nav">
-  <div class="nlogo">
-    <span class="nico">⬡</span>
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="nlogo" href="#topo" aria-label="Classes Control — início">
+    <span class="nico" aria-hidden="true">⬡</span>
     <span>Classes<strong>Control</strong></span>
-  </div>
-  <a class="nbadge" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Classes%20Control." target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-    <span class="nbadge-txt">Solicitar demonstração</span>
   </a>
+  <ul class="nlinks">
+    <li><a href="#financeiro">Financeiro</a></li>
+    <li><a href="#recursos">Recursos</a></li>
+    <li><a href="#perfis">Perfis</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+  </ul>
+  <div class="nright">
+    <a class="nig" href="https://www.instagram.com/classescontrol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @classescontrol" title="@classescontrol no Instagram">
+      <svg aria-hidden="true"><use href="#i-ig"/></svg>
+    </a>
+    <a class="nbadge" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Classes%20Control." target="_blank" rel="noopener noreferrer" aria-label="Solicitar demonstração pelo WhatsApp">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      <span class="nbadge-txt">Solicitar demonstração</span>
+    </a>
+  </div>
 </nav>
 
-<!-- LEAD / TOPO -->
-<section class="lead" id="topo">
-  <div class="lead-grid">
-    <div class="lead-copy">
-      <span class="lead-eyebrow"><span class="edot"></span>Software de gestão para escolas de idiomas</span>
-      <div class="lead-brand">
-        <span class="lead-hex">⬡</span>
-        <span class="lead-wordmark">Classes<b>Control</b></span>
-      </div>
-      <div class="lead-url">www.classescontrol.com.br</div>
-      <h1 class="lead-title">
-        Sua escola <span class="pl">+</span><span class="hl">inteligente</span><br/>
-        Sua gestão <span class="pl">+</span><span class="hl">ágil</span>
-      </h1>
-      <p class="lead-sub">Aulas, presença, repasses de professores e contratos com assinatura eletrônica — tudo em um só sistema, no computador ou no celular.</p>
-      <div class="lead-cta">
-        <a class="lead-btn" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Quero%20deixar%20a%20gest%C3%A3o%20da%20minha%20escola%20mais%20inteligente%20com%20o%20Classes%20Control." target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-          <span>Quero minha escola mais inteligente</span>
-          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <canvas id="ocanvas" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="newpill" href="#financeiro"><b>Novo</b> Boleto e Pix com baixa automática <span class="ar" aria-hidden="true">→</span></a>
+      <div class="eyebrow"><span class="edot"></span>Gestão completa para escolas de idiomas</div>
+      <h1 class="htitle">Sua escola <span class="pl">+</span><span class="hl">inteligente</span><br/>Sua gestão <span class="pl">+</span><span class="hl">ágil</span></h1>
+      <p class="hsub">Agenda, aulas, presença, mensalidades com boleto e Pix, repasse de professores e contratos com assinatura eletrônica — tudo em um só sistema, no computador ou no celular.</p>
+      <div class="hact">
+        <a class="btnp" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Quero%20deixar%20a%20gest%C3%A3o%20da%20minha%20escola%20mais%20inteligente%20com%20o%20Classes%20Control." target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>Quero uma demonstração gratuita</span>
+          <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-        <a href="#features" class="lead-link">Ver recursos ↓</a>
+        <a href="#recursos" class="btng">Ver o sistema por dentro ↓</a>
+      </div>
+      <div class="hstats" id="hstats">
+        <div class="stat"><span class="snum" data-t="6">6</span><span class="slbl">perfis de acesso</span></div>
+        <div class="sdiv"></div>
+        <div class="stat"><span class="snum" data-t="25">25</span><span class="ssfx">+</span><span class="slbl">módulos integrados</span></div>
+        <div class="sdiv"></div>
+        <div class="stat"><span class="snum" data-t="100">100</span><span class="ssfx">%</span><span class="slbl">web, sem instalar nada</span></div>
       </div>
     </div>
-    <div class="lead-visual">
+    <div class="hero-visual">
       <div class="laptop">
-        <div class="laptop-screen">
-          <img src="dashboard.png" alt="Painel do Classes Control" loading="eager"/>
-        </div>
+        <div class="laptop-screen"><img src="public/telas/dashboard.webp" alt="Painel do Classes Control com usuários, professores, alunos, inadimplência e aulas aplicadas" width="1600" height="1000" fetchpriority="high"/></div>
         <div class="laptop-base"></div>
       </div>
-      <img class="lead-phone" src="iphone.png" alt="Classes Control no celular" loading="eager"/>
+      <div class="phone"><img src="public/telas/mobile-dashboard.webp" alt="Painel do Classes Control no celular" width="600" height="1298"/></div>
+      <div class="chip chip-pay" aria-hidden="true"><i><svg><use href="#i-check"/></svg></i><div>Mensalidade recebida<small>Baixa automática · Pix</small></div></div>
+      <div class="chip chip-pix" aria-hidden="true"><i><svg><use href="#i-barcode"/></svg></i><div>Boleto + Pix emitido<small>Enviado ao aluno por e-mail</small></div></div>
     </div>
   </div>
 </section>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <canvas id="ocanvas"></canvas>
-  <div class="hero-grid">
-  <div class="cleo" id="cleo">
-    <div class="cleo-parallax">
-      <div class="cleo-glow"></div>
-      <div class="cleo-tilt">
-        <div class="cleo-float">
-          <img src="public/cleo/01-hero/cleo-hero-acenando.png" alt="Cléo, o mascote do Classes Control, acenando" width="523" height="630" loading="eager"/>
-        </div>
+<!-- TICKER DE NOVIDADES -->
+<div class="ticker" aria-label="Novidades do Classes Control">
+  <div class="ttrack">
+    <div class="titem"><b>Novo</b>Boleto e Pix integrados</div>
+    <div class="titem"><b>Novo</b>Baixa automática do pagamento</div>
+    <div class="titem"><b>Novo</b>Política de Faltas configurável</div>
+    <div class="titem"><b>Novo</b>Aluno cancela aula e informa férias</div>
+    <div class="titem"><b>Novo</b>Feriados nacionais automáticos</div>
+    <div class="titem"><b>Novo</b>Importação por planilha</div>
+    <div class="titem"><b>Novo</b>Ficha Técnica do Aluno em PDF</div>
+    <div class="titem"><b>Novo</b>Professor substituto</div>
+    <div class="titem"><b>Novo</b>Faturamento do professor com NF</div>
+    <div class="titem"><b>Novo</b>E-mail de parabéns aos aniversariantes</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Boleto e Pix integrados</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Baixa automática do pagamento</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Política de Faltas configurável</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Aluno cancela aula e informa férias</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Feriados nacionais automáticos</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Importação por planilha</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Ficha Técnica do Aluno em PDF</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Professor substituto</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>Faturamento do professor com NF</div>
+    <div class="titem" aria-hidden="true"><b>Novo</b>E-mail de parabéns aos aniversariantes</div>
+  </div>
+</div>
+
+<!-- ANTES x DEPOIS -->
+<section class="sec" id="antes-depois">
+  <div class="shdr rv">
+    <span class="slbl-tag">Por que mudar</span>
+    <h2>Chega de planilha, caderno<br/><span class="gt">e cobrança pelo WhatsApp</span></h2>
+    <p>O Classes Control nasceu dentro de uma escola de idiomas que controlava tudo à mão. Veja o que muda no dia a dia da coordenação.</p>
+  </div>
+  <div class="ba">
+    <div class="bacard before rv">
+      <h3>Antes</h3>
+      <p>A rotina espalhada em vários lugares</p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg>Presença e conteúdo anotados em planilha ou caderno</li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg>Mensalidade cobrada uma a uma por mensagem</li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg>Extrato conferido na mão para dar baixa</li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg>Repasse do professor somado na calculadora</li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg>Reposição e cancelamento discutidos caso a caso</li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg>Contrato impresso, assinado e escaneado</li>
+      </ul>
+    </div>
+    <div class="baarrow" aria-hidden="true"><span><svg><use href="#i-arrow"/></svg></span></div>
+    <div class="bacard after rv" data-d="150">
+      <h3>Com o Classes Control</h3>
+      <p>Tudo em um só lugar, com cada pessoa no seu papel</p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>O professor lança a aula e a chamada pela Agenda</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Boleto e Pix emitidos e enviados por e-mail em lote</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pagamento baixado sozinho, sem conferir extrato</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Repasse calculado pelas horas das aulas fechadas</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Regras de cancelamento e reposição definidas pela escola</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Contrato gerado e assinado eletronicamente</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCEIRO (DESTAQUE) -->
+<section class="sec fin" id="financeiro">
+  <div class="shdr rv">
+    <span class="slbl-tag new">Novidade</span>
+    <h2>Mensalidade cobrada, paga e baixada —<br/><span class="gt">sem você correr atrás</span></h2>
+    <p>O Classes Control emite boleto e Pix pela conta da própria escola e atualiza a situação sozinho quando o aluno paga. Menos inadimplência, zero conferência de extrato.</p>
+  </div>
+
+  <div class="cycle rv" id="cycle">
+    <div class="cline"></div>
+    <div class="cstep"><div class="cdot"><svg aria-hidden="true"><use href="#i-cal"/></svg></div><h4>Gera as mensalidades</h4><p>Do mês inteiro, em um clique, sem duplicar</p></div>
+    <div class="cstep"><div class="cdot"><svg aria-hidden="true"><use href="#i-barcode"/></svg></div><h4>Emite boleto e Pix</h4><p>Individual, em massa ou agrupado por empresa</p></div>
+    <div class="cstep"><div class="cdot"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h4>Aluno paga</h4><p>Pelo QR Code, linha digitável ou PDF do boleto</p></div>
+    <div class="cstep"><div class="cdot"><svg aria-hidden="true"><use href="#i-bolt"/></svg></div><h4>Baixa automática</h4><p>O banco avisa e a mensalidade vira Recebida</p></div>
+    <div class="cstep"><div class="cdot"><svg aria-hidden="true"><use href="#i-mail"/></svg></div><h4>Aviso de confirmação</h4><p>O aluno recebe a confirmação por e-mail</p></div>
+  </div>
+
+  <div class="split">
+    <div class="split-copy rv">
+      <h3>Contas a Receber que trabalha por você</h3>
+      <p>Mensalidades, cobranças avulsas e parcelamentos em uma única tela, com filtros por aluno, empresa, situação e vencimento.</p>
+      <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>O dinheiro cai direto na conta da escola</strong> — cada unidade pode ter a sua conta e o seu CNPJ.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Lembrete, aviso de atraso e confirmação</strong> por e-mail, você escolhe quais ligar.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Parcelamento de 1 a 60 vezes</strong>, com prévia das datas de vencimento.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>O aluno vê as próprias mensalidades</strong> e baixa o boleto pelo celular.</span></li>
+      </ul>
+      <div class="banks"><span>Asaas</span><span>Banco Inter</span><span>Boleto + Pix</span><span>QR Code</span></div>
+    </div>
+    <div class="shot rv" data-d="150">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Contas a Receber</span></div>
+      <img src="public/telas/contas-a-receber.webp" alt="Tela de Contas a Receber com mensalidades recebidas e vencidas" width="1600" height="1000" loading="lazy"/>
+    </div>
+  </div>
+
+  <div class="split rev fin-sub">
+    <div class="split-copy rv">
+      <h3>Repasse do professor transparente, do início ao fim</h3>
+      <p>O sistema soma as horas das aulas fechadas e calcula quanto cada professor tem a receber — por modalidade online ou presencial, ou pela categoria da turma.</p>
+      <div class="statuses" aria-label="Etapas do faturamento do professor">
+        <span>Aguardando NF</span><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>NF lançada</span><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Pago</span>
       </div>
+      <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>O professor lança a Nota Fiscal</strong> pelo próprio acesso e acompanha o faturamento.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Professor substituto</strong>: o repasse vai para quem deu a aula.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Fluxo de caixa por curso</strong> e exportação para Excel com resumo por unidade.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cada confirmação e estorno registrado</strong> com data, responsável e motivo.</span></li>
+      </ul>
+    </div>
+    <div class="shot rv" data-d="150">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Financeiro</span></div>
+      <img src="public/telas/financeiro.webp" alt="Painel financeiro com receita, repasses confirmados, saldo e fluxo de caixa por curso" width="1600" height="1000" loading="lazy"/>
     </div>
   </div>
-  <div class="hcont">
-    <div class="eyebrow">
-      <span class="edot"></span>
-      Gestão completa para escolas de idiomas
-    </div>
-    <h2 class="htitle">
-      Aulas, professores e pagamentos<br/>
-      <span class="gt">organizados em um só lugar</span>
-    </h2>
-    <p class="hsub">Do registro da aula ao repasse do professor, do contrato de matrícula à assinatura eletrônica — o Classes Control cuida da rotina inteira da sua escola, com um acesso feito sob medida para coordenação, professores e alunos.</p>
-    <div class="hact">
-      <a class="btnp" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Classes%20Control." target="_blank" rel="noopener noreferrer">
-        <span>Solicitar demonstração</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#features" class="btng">Ver todos os recursos</a>
-    </div>
-    <div class="hstats">
-      <div class="stat"><span class="snum" data-t="100">0</span><span class="ssfx">%</span><span class="slbl">Web-based, sem instalar nada</span></div>
-      <div class="sdiv"></div>
-      <div class="stat"><span class="snum" data-t="12">0</span><span class="ssfx">+</span><span class="slbl">Módulos integrados</span></div>
-      <div class="sdiv"></div>
-      <div class="stat"><span class="snum" data-t="4">0</span><span class="ssfx"></span><span class="slbl">Perfis de acesso</span></div>
+</section>
+
+<!-- RECURSOS EM ABAS -->
+<section class="sec" id="recursos">
+  <div class="shdr rv">
+    <span class="slbl-tag">Recursos</span>
+    <h2>Tudo que sua escola precisa,<br/><span class="gt">em um único sistema</span></h2>
+    <p>Telas reais do Classes Control. Escolha uma área e veja como funciona.</p>
+  </div>
+  <div class="tabs rv" role="tablist" aria-label="Áreas do sistema">
+    <button class="tab" role="tab" id="t-aulas" aria-controls="p-aulas" aria-selected="true">Aulas e Agenda</button>
+    <button class="tab" role="tab" id="t-cancel" aria-controls="p-cancel" aria-selected="false" tabindex="-1">Cancelamentos e reposições</button>
+    <button class="tab" role="tab" id="t-ped" aria-controls="p-ped" aria-selected="false" tabindex="-1">Pedagógico</button>
+    <button class="tab" role="tab" id="t-aluno" aria-controls="p-aluno" aria-selected="false" tabindex="-1">Alunos e contratos</button>
+    <button class="tab" role="tab" id="t-gestao" aria-controls="p-gestao" aria-selected="false" tabindex="-1">Gestão</button>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-aulas" aria-labelledby="t-aulas">
+    <ul class="tlist">
+      <li><h4>Agenda sem conflitos</h4><p>A grade horária de cada turma alimenta a agenda e bloqueia horários sobrepostos do mesmo professor.</p></li>
+      <li><h4>Lançamento e exclusão em massa <span class="ntag">Novo</span></h4><p>Registre de uma vez as aulas pendentes do período — com prévia e opção de desfazer.</p></li>
+      <li><h4>Feriados automáticos <span class="ntag">Novo</span></h4><p>Feriados nacionais já calculados, mais os recessos da escola, direto na Agenda.</p></li>
+      <li><h4>Vigência pela carga horária <span class="ntag">Novo</span></h4><p>O sistema calcula até quando a turma vai, a partir das horas que faltam.</p></li>
+      <li><h4>Registro de aulas com anexos</h4><p>Conteúdo, tarefa e até 5 materiais por aula. Aula fechada ninguém altera.</p></li>
+    </ul>
+    <div class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Agenda</span></div>
+      <img src="public/telas/agenda.webp" alt="Agenda semanal com aulas pendentes e lançadas por professor" width="1600" height="1000" loading="lazy"/>
     </div>
   </div>
+
+  <div class="tpanel" role="tabpanel" id="p-cancel" aria-labelledby="t-cancel" hidden>
+    <ul class="tlist">
+      <li><h4>Política de Faltas da escola <span class="ntag">Novo</span></h4><p>Defina prazo para cancelar, limite por mês, se gera reposição e se conta como falta.</p></li>
+      <li><h4>O aluno cancela pela Agenda <span class="ntag">Novo</span></h4><p>Quando a escola permite, o aluno cancela a própria aula e informa férias por período.</p></li>
+      <li><h4>Créditos de reposição <span class="ntag">Novo</span></h4><p>Aula cancelada vira crédito com prazo; repor gera uma aula já vinculada.</p></li>
+      <li><h4>Professor avisado por e-mail <span class="ntag">Novo</span></h4><p>Cancelamentos e avisos de ausência chegam ao professor da turma.</p></li>
+      <li><h4>Aviso de falta</h4><p>Falta sem justificativa pode avisar o aluno e o responsável por e-mail.</p></li>
+    </ul>
+    <div class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Política de Faltas</span></div>
+      <img src="public/telas/politica-faltas.webp" alt="Configuração da Política de Faltas com motivos da chamada e regras de cancelamento" width="1600" height="1000" loading="lazy"/>
+    </div>
   </div>
-  <div class="scrhint">
-    <span>Explorar</span>
-    <div class="scrarr"></div>
+
+  <div class="tpanel" role="tabpanel" id="p-ped" aria-labelledby="t-ped" hidden>
+    <ul class="tlist">
+      <li><h4>Evolução Pedagógica de A1 a C2</h4><p>Nivelamento, avaliações periódicas e simulados, com notas por habilidade e gráfico de evolução.</p></li>
+      <li><h4>Boletim em PDF e anexos <span class="ntag">Novo</span></h4><p>Até 5 arquivos por avaliação, visíveis para quem acompanha o aluno.</p></li>
+      <li><h4>Ficha Pedagógica mensal</h4><p>Presença e conteúdo de cada aula por turma, pronta para baixar em PDF.</p></li>
+      <li><h4>Histórico de Conteúdo <span class="ntag">Novo</span></h4><p>Tudo o que foi dado em cada turma, em ordem, com tarefas e materiais.</p></li>
+      <li><h4>Frequência</h4><p>Percentual por aluno e turma, com destaque para quem está abaixo de 75%.</p></li>
+    </ul>
+    <div class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Evolução Pedagógica</span></div>
+      <img src="public/telas/evolucao-pedagogica.webp" alt="Lista de avaliações de proficiência com nível e pontuação de cada aluno" width="1600" height="1000" loading="lazy"/>
+    </div>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-aluno" aria-labelledby="t-aluno" hidden>
+    <ul class="tlist">
+      <li><h4>Ficha Técnica do Aluno <span class="ntag">Novo</span></h4><p>Cadastro, turmas, aulas, avaliações e financeiro em uma tela — e em PDF com número de documento.</p></li>
+      <li><h4>Dados protegidos <span class="ntag">Novo</span></h4><p>CPF e contatos exibidos parcialmente, e cada perfil vê só o que precisa.</p></li>
+      <li><h4>Contratos com assinatura eletrônica</h4><p>Gerados a partir do cadastro e enviados para assinatura das partes.</p></li>
+      <li><h4>Modelo editável e contrato por aluno <span class="ntag">Novo</span></h4><p>Cabeçalho, cláusulas e variáveis da escola — e ajustes específicos para cada aluno.</p></li>
+      <li><h4>Empresas conveniadas</h4><p>Turmas in company, contrato em nome da empresa e acompanhamento pelo RH.</p></li>
+    </ul>
+    <div class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Ficha do aluno</span></div>
+      <img src="public/telas/ficha-aluno.webp" alt="Ficha Técnica do Aluno com matrícula, dados pessoais mascarados, turma e carga horária" width="1600" height="1000" loading="lazy"/>
+    </div>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-gestao" aria-labelledby="t-gestao" hidden>
+    <ul class="tlist">
+      <li><h4>Painéis por perfil</h4><p>Alunos ativos, novos alunos, inadimplência, aulas aplicadas e canceladas, horas por curso e empresa.</p></li>
+      <li><h4>Exportação para Excel</h4><p>Em Aulas, Frequência, Financeiro, Evolução e no próprio painel.</p></li>
+      <li><h4>Aniversariantes e e-mail de parabéns <span class="ntag">Novo</span></h4><p>Lista do mês e envio de parabéns em lote, com texto editável pela escola.</p></li>
+      <li><h4>Várias unidades <span class="ntag">Novo</span></h4><p>Cada unidade com razão social, CNPJ, contrato e conta de cobrança próprios.</p></li>
+      <li><h4>Importação por planilha <span class="ntag">Novo</span></h4><p>Alunos, professores e equipe em um único arquivo, conferido antes de gravar.</p></li>
+    </ul>
+    <div class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>app.classescontrol.com.br · Aniversariantes</span></div>
+      <img src="public/telas/aniversariantes.webp" alt="Lista de aniversariantes do mês com envio de e-mail de parabéns" width="1600" height="1000" loading="lazy"/>
+    </div>
   </div>
 </section>
 
 <!-- PERFIS -->
-<section class="roles" id="perfis">
-  <div class="shdr">
+<section class="sec" id="perfis">
+  <div class="shdr rv">
     <span class="slbl-tag">Perfis de acesso</span>
     <h2>Cada pessoa vê exatamente<br/><span class="gt">o que precisa ver</span></h2>
-    <p>O sistema se adapta ao papel de cada usuário — sem menus confusos, sem informação de mais, sem risco de alguém alterar o que não deveria.</p>
+    <p>Seis perfis, cada um com as suas telas. Sem menus confusos e sem risco de alguém alterar o que não deveria.</p>
   </div>
   <div class="rolegrid">
-    <div class="rc rc-op" data-d="0">
-      <span class="rc-tag">Operador do sistema</span>
-      <h3>Equipe Classes Control</h3>
-      <p>Cadastra as escolas clientes, controla o status de cada uma (ativa, congelada ou inativa) e mantém tudo funcionando.</p>
-    </div>
-    <div class="rc rc-adm" data-d="80">
+    <div class="rc rv" style="--c:var(--violet)">
       <span class="rc-tag">Administrador</span>
       <h3>Coordenação da escola</h3>
-      <p>Cuida de turmas, professores, alunos, financeiro e contratos — com controle total sobre a operação da sua escola.</p>
+      <p class="quote">“Controle total da operação”</p>
+      <ul><li>Turmas, professores, alunos e unidades</li><li>Financeiro, cobranças e contratos</li><li>Regras e preferências da escola</li></ul>
     </div>
-    <div class="rc rc-prof" data-d="160">
+    <div class="rc rv" data-d="80" style="--c:var(--pink)">
       <span class="rc-tag">Professor</span>
       <h3>Quem dá as aulas</h3>
-      <p>Registra as aulas aplicadas, marca presença, envia materiais e acompanha o próprio repasse em tempo real.</p>
+      <p class="quote">“Menos burocracia, repasse transparente”</p>
+      <ul><li>Lança aulas e presença pela Agenda</li><li>Envia materiais para a turma</li><li>Acompanha o faturamento e lança a NF</li></ul>
     </div>
-    <div class="rc rc-alu" data-d="240">
+    <div class="rc rv" data-d="160" style="--c:var(--green)">
       <span class="rc-tag">Aluno</span>
       <h3>Quem estuda</h3>
-      <p>Consulta suas aulas, materiais e frequência a qualquer momento, direto do celular — só visualização, sem risco de erro.</p>
+      <p class="quote">“Tudo na palma da mão”</p>
+      <ul><li>Aulas, materiais e frequência</li><li>Mensalidades e boleto, se a escola liberar</li><li>Cancela aula e informa férias, se a escola permitir</li></ul>
+    </div>
+    <div class="rc rv" style="--c:var(--amber)">
+      <span class="rc-tag">Financeiro</span>
+      <h3>Equipe financeira</h3>
+      <p class="quote">“Dinheiro sob controle, com trilha de auditoria”</p>
+      <ul><li>Contas a Receber e cobranças</li><li>Gestão de Pagamentos dos professores</li><li>Fechamento de aulas</li></ul>
+    </div>
+    <div class="rc rv" data-d="80" style="--c:var(--cyan)">
+      <span class="rc-tag">RH</span>
+      <h3>Empresa conveniada</h3>
+      <p class="quote">“Acompanha o time sem pedir relatório”</p>
+      <ul><li>Frequência dos colaboradores</li><li>Ficha e Evolução Pedagógica</li><li>Só os alunos da sua empresa</li></ul>
+    </div>
+    <div class="rc rv" data-d="160" style="--c:var(--lime)">
+      <span class="rc-tag">Para todos</span>
+      <h3>No computador ou no celular</h3>
+      <p class="quote">“Sem instalar nada”</p>
+      <ul><li>Acesso pelo navegador, de qualquer lugar</li><li>Tema claro, escuro e colorido</li><li>Manual de uso dentro do sistema</li></ul>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features" id="features">
-  <div class="shdr">
-    <span class="slbl-tag">Recursos</span>
-    <h2>Tudo que sua escola precisa,<br/><span class="gt">em um único sistema</span></h2>
-  </div>
-  <div class="fgrid">
-
-    <div class="fc" data-d="0">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-      </div>
-      <h3>Registro de aulas</h3>
-      <p>Conteúdo, duração, tarefa e observações direto pela Agenda — e até 5 anexos por aula para materiais de apoio.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="60">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-      </div>
-      <h3>Controle de presença</h3>
-      <p>Marque quem faltou e por quê. Falta sem justificativa dispara aviso automático por e-mail ao aluno e ao responsável.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="120">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="17" cy="17" r="1.8" fill="currentColor" stroke="none"/></svg>
-      </div>
-      <h3>Agenda sem conflitos</h3>
-      <p>Horários fixos por turma alimentam a agenda semanal automaticamente — o sistema bloqueia horários sobrepostos do mesmo professor.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="180">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 4.36A9 9 0 0020.49 15"/></svg>
-      </div>
-      <h3>Cancelamento e reposição</h3>
-      <p>Aula cancelada vira pendência na área de Reposições — repor gera uma nova aula já vinculada, resolvendo o histórico.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="240">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-      </div>
-      <h3>Fechamento com trava</h3>
-      <p>Só a coordenação fecha e reabre aulas. Uma aula fechada fica protegida: ninguém edita, cancela ou muda presença.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc feat" data-d="300">
-      <div class="fbadge">Destaque</div>
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
-      </div>
-      <h3>Repasse automático</h3>
-      <p>O financeiro soma as horas de aulas já fechadas e calcula, para cada professor, exatamente quanto ele tem a receber.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="0">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-      </div>
-      <h3>Confirmação e log de transações</h3>
-      <p>Confirme ou estorne pagamentos com um clique. Toda ação fica registrada com data, responsável e motivo — auditoria completa.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc feat" data-d="60">
-      <div class="fbadge">Destaque</div>
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M9 16h6M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9l-7-7z"/></svg>
-      </div>
-      <h3>Contratos com assinatura eletrônica</h3>
-      <p>Geração automática do contrato de matrícula, com cláusulas personalizáveis, enviado direto para assinatura das partes.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="120">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </div>
-      <h3>Evolução pedagógica</h3>
-      <p>Histórico de nivelamento de A1 a C2 por turma, gráfico de evolução e boletim em PDF para cada aluno.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="180">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h6a1 1 0 011 1v1h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2V3a1 1 0 011-1z"/><path d="M9 12h6M9 16h4"/></svg>
-      </div>
-      <h3>Ficha Pedagógica</h3>
-      <p>Relatório mensal por turma cruzando presença com o conteúdo dado em cada aula — pronto para baixar em PDF.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="240">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-      </div>
-      <h3>Multi-escola</h3>
-      <p>Cada escola opera isolada, com seus próprios dados, usuários e situação — ativa, congelada ou inativa, controlada de forma centralizada.</p>
-      <div class="fglow"></div>
-    </div>
-
-    <div class="fc" data-d="300">
-      <div class="ficon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      </div>
-      <h3>Painéis e exportação</h3>
-      <p>Dashboards sob medida para cada perfil, com exportação para Excel e impressão em Aulas, Financeiro, Frequência e mais.</p>
-      <div class="fglow"></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- FLUXO -->
-<section class="flow" id="fluxo">
-  <div class="shdr">
+<!-- COMO FUNCIONA -->
+<section class="sec" id="fluxo">
+  <div class="shdr rv">
     <span class="slbl-tag">Como funciona</span>
-    <h2>Do login ao pagamento,<br/><span class="gt">em cinco passos</span></h2>
+    <h2>Da aula ao pagamento,<br/><span class="gt">em cinco passos</span></h2>
   </div>
   <div class="flow-steps">
-    <div class="flow-step" data-d="0">
-      <div class="flow-num">1</div>
-      <h4>Login por perfil</h4>
-      <p>Cada pessoa entra com e-mail e senha, de acordo com o papel definido pela coordenação.</p>
+    <div class="flow-step rv"><div class="flow-num">1</div><h4>Agenda pronta</h4><p>A grade de cada turma já monta a agenda da semana, com os feriados descontados.</p></div>
+    <div class="flow-step rv" data-d="100"><div class="flow-num">2</div><h4>Aula registrada</h4><p>O professor lança conteúdo, presença e materiais direto do card da aula.</p></div>
+    <div class="flow-step rv" data-d="200"><div class="flow-num">3</div><h4>Aula fechada</h4><p>A coordenação confere e trava a aula contra novas alterações.</p></div>
+    <div class="flow-step rv" data-d="300"><div class="flow-num">4</div><h4>Repasse calculado</h4><p>As horas viram faturamento e o professor lança a Nota Fiscal.</p></div>
+    <div class="flow-step rv" data-d="400"><div class="flow-num">5</div><h4>Pagamento registrado</h4><p>O financeiro confirma e tudo fica no log, com data e responsável.</p></div>
+  </div>
+</section>
+
+<!-- COMECE RÁPIDO -->
+<section class="sec" id="comece">
+  <div class="start">
+    <div>
+      <div class="rv" style="margin-bottom:36px">
+        <span class="slbl-tag" style="margin-left:38px">Comece rápido</span>
+        <h2 class="h2">Sua escola rodando<br/><span class="gt">sem dor de cabeça</span></h2>
+      </div>
+      <div class="sgrid">
+        <div class="scard rv"><span class="n">1</span><div><h4>Demonstração gratuita</h4><p>Pelo WhatsApp, sem formulário. Mostramos o sistema funcionando com a realidade da sua escola.</p></div></div>
+        <div class="scard rv" data-d="100"><span class="n">2</span><div><h4>Importe seus cadastros por planilha</h4><p>Alunos, professores e equipe em um único arquivo modelo. O sistema confere linha a linha antes de gravar — e dá para desfazer.</p></div></div>
+        <div class="scard rv" data-d="200"><span class="n">3</span><div><h4>Libere o acesso de cada perfil</h4><p>Cada pessoa recebe uma senha provisória por e-mail e troca no primeiro acesso. Pronto para começar.</p></div></div>
+      </div>
     </div>
-    <div class="flow-step" data-d="100">
-      <div class="flow-num">2</div>
-      <h4>Aula registrada</h4>
-      <p>O professor lança conteúdo, duração e anexos direto pela Agenda.</p>
-    </div>
-    <div class="flow-step" data-d="200">
-      <div class="flow-num">3</div>
-      <h4>Presença marcada</h4>
-      <p>Faltas sem justificativa avisam automaticamente aluno e responsável.</p>
-    </div>
-    <div class="flow-step" data-d="300">
-      <div class="flow-num">4</div>
-      <h4>Aula fechada</h4>
-      <p>A coordenação confere e trava a aula contra novas alterações.</p>
-    </div>
-    <div class="flow-step" data-d="400">
-      <div class="flow-num">5</div>
-      <h4>Repasse confirmado</h4>
-      <p>O financeiro calcula o valor de cada professor e registra o pagamento.</p>
+    <div class="start-phone rv" data-d="150">
+      <div class="phone"><img src="public/telas/mobile-agenda.webp" alt="Agenda do Classes Control no celular" width="600" height="1298" loading="lazy"/></div>
     </div>
   </div>
 </section>
 
-<!-- VISION / PILARES -->
-<section class="vision" id="vision">
-  <div class="vbg"></div>
-  <div class="vcont">
-    <span class="slbl-tag">Nossa visão</span>
-    <h2>Feito por quem<br/><span class="gt">entende o setor</span></h2>
-    <p>Classes Control nasceu da experiência real com escolas de idiomas. Cada funcionalidade foi desenhada para eliminar burocracia, reduzir inadimplência e devolver ao gestor o tempo que importa — ensinar.</p>
-    <div class="vpillars">
-      <div class="vp" data-d="0"><div class="vpico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><span>Segurança e auditoria</span></div>
-      <div class="vp" data-d="100"><div class="vpico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div><span>Assinatura eletrônica</span></div>
-      <div class="vp" data-d="200"><div class="vpico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div><span>Multi-escola</span></div>
-      <div class="vp" data-d="300"><div class="vpico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div><span>Mobile-first</span></div>
-    </div>
+<!-- DEPOIMENTOS -->
+<section class="sec" id="depoimentos">
+  <div class="shdr rv">
+    <span class="slbl-tag">Depoimentos</span>
+    <h2>Quem usa,<br/><span class="gt">recomenda</span></h2>
+  </div>
+  <div class="tgrid">
+    <figure class="tcard rv">
+      <div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+      <blockquote>Super recomendo o Classes Control, não só pela qualidade do sistema em si, que é <strong>super intuitivo e fácil de usar no dia a dia</strong>, mas pelo atendimento excepcional do Danilo. A reunião de alinhamento foi muito didática, o Danilo é muito flexível e explica quantas vezes forem necessárias até tudo ficar claro. Mesmo sendo uma plataforma bem amigável e que <strong>facilita imenso as rotinas da escola</strong>, dá muita segurança saber que ele está sempre disponível para tirar dúvidas.</blockquote>
+      <figcaption class="tauthor"><span class="tav" aria-hidden="true">KK</span><div><b>Karine Kakakis</b><span>Mundi Languages</span></div></figcaption>
+    </figure>
+    <figure class="tcard rv" data-d="150">
+      <div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+      <blockquote>Tem sido uma ótima experiência! <strong>Excelente atendimento, ótima entrega.</strong> Um diferencial: eles <strong>OUVEM o cliente, de verdade.</strong></blockquote>
+      <figcaption class="tauthor"><span class="tav" aria-hidden="true">RS</span><div><b>Rosangela de Fatima Souza</b><span>Companhia de Idiomas</span></div></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section class="sec" id="seguranca">
+  <div class="shdr rv">
+    <span class="slbl-tag">Segurança e confiança</span>
+    <h2>Os dados da sua escola<br/><span class="gt">bem guardados</span></h2>
+  </div>
+  <div class="secgrid">
+    <div class="seci rv"><span class="ic"><svg aria-hidden="true"><use href="#i-db"/></svg></span><div><h4>Dados isolados por escola</h4><p>Cada escola opera separada, com seus próprios dados e usuários.</p></div></div>
+    <div class="seci rv" data-d="80"><span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><h4>Acesso protegido</h4><p>Conexão por HTTPS, senhas guardadas de forma irreversível e bloqueio contra tentativas repetidas.</p></div></div>
+    <div class="seci rv" data-d="160"><span class="ic"><svg aria-hidden="true"><use href="#i-list"/></svg></span><div><h4>Trilha de auditoria</h4><p>Cada ação financeira registrada com data, responsável e motivo.</p></div></div>
+    <div class="seci rv"><span class="ic"><svg aria-hidden="true"><use href="#i-key"/></svg></span><div><h4>Integrações criptografadas</h4><p>As credenciais dos bancos emissores ficam guardadas criptografadas.</p></div></div>
+    <div class="seci rv" data-d="80"><span class="ic"><svg aria-hidden="true"><use href="#i-eye"/></svg></span><div><h4>Dados pessoais preservados</h4><p>CPF e contatos exibidos parcialmente, e dados bancários fora de exportações e impressões.</p></div></div>
+    <div class="seci rv" data-d="160"><span class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>Backups agendados</h4><p>Cópias de segurança guardadas fora do servidor da aplicação.</p></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="duvidas">
+  <div class="shdr rv">
+    <span class="slbl-tag">Dúvidas frequentes</span>
+    <h2>Perguntas que as escolas<br/><span class="gt">sempre fazem</span></h2>
+  </div>
+  <div class="faq rv">
+    <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Classes Control funciona pelo navegador, no computador ou no celular. Basta entrar com e-mail e senha.</p></details>
+    <details><summary>Serve para professor particular ou escola pequena?</summary><p>Sim. O sistema atende do professor autônomo a escolas com várias unidades, com aulas presenciais, online ao vivo ou híbridas.</p></details>
+    <details><summary>Como levo meus alunos e professores para o sistema?</summary><p>Pela importação por planilha: você baixa o modelo, preenche alunos, professores e equipe (uma aba por perfil) e o sistema confere tudo antes de gravar. Se algo não sair como esperado, dá para desfazer a importação.</p></details>
+    <details><summary>O dinheiro das mensalidades cai na minha conta?</summary><p>Sim. O boleto e o Pix são emitidos pela conta da própria escola no Asaas ou no Banco Inter. Quando o aluno paga, a mensalidade é baixada automaticamente no sistema.</p></details>
+    <details><summary>Atende turmas in company?</summary><p>Sim. Você cadastra as empresas conveniadas, gera o contrato em nome da empresa, agrupa as cobranças por empresa e dá ao RH um acesso só de consulta à frequência e à evolução dos colaboradores.</p></details>
+    <details><summary>Posso definir as minhas regras de cancelamento e reposição?</summary><p>Sim. Na Política de Faltas a escola define o prazo para cancelar com antecedência, o limite por mês, se a aula gera reposição, se conta como falta e se o professor recebe pela aula cancelada.</p></details>
+    <details><summary>Como funciona a demonstração?</summary><p>É gratuita e combinada pelo WhatsApp, sem formulário. Mostramos o sistema funcionando e tiramos todas as suas dúvidas.</p></details>
   </div>
 </section>
 
 <!-- CTA FINAL -->
 <section class="cta-final" id="demo">
   <div class="cta-grid">
-    <div class="dcont">
-      <span class="slbl-tag">Fale com a gente</span>
-      <h2>Veja o Classes Control<br/><span class="gt">funcionando na prática</span></h2>
-      <p>Sem formulário, sem espera. Fale agora pelo WhatsApp e agende uma demonstração gratuita para a sua escola.</p>
-      <a class="wa-btn" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Tenho%20interesse%20em%20conhecer%20o%20Classes%20Control%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-        <span>Falar no WhatsApp agora</span>
+    <div class="dcont rv">
+      <span class="slbl-tag" style="margin-left:38px">Fale com a gente</span>
+      <h2>Veja o Classes Control<br/><span class="gt">funcionando na sua escola</span></h2>
+      <p>Sem formulário, sem espera. Chame no WhatsApp e agende uma demonstração gratuita — a gente mostra, na prática, como sua rotina fica mais leve.</p>
+      <a class="wa-btn" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Tenho%20interesse%20em%20conhecer%20o%20Classes%20Control%20e%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>Agendar demonstração no WhatsApp</span>
       </a>
       <p class="cta-phone">Atendimento direto · +55 11 91373-3267</p>
     </div>
-    <div class="cta-image" data-d="0">
-      <img src="iphone.png" alt="Tela de login do Classes Control no iPhone" loading="lazy" width="2x"/>
+    <div class="cleo" id="cleo">
+      <div class="cleo-bubble">Oi! Eu sou a Cléo. Vamos deixar sua escola mais inteligente? 💜</div>
+      <div class="cleo-parallax">
+        <div class="cleo-glow"></div>
+        <div class="cleo-tilt"><div class="cleo-float">
+          <img src="public/cleo/01-hero/cleo-hero-acenando.png" alt="Cléo, a mascote do Classes Control, acenando" width="523" height="630" loading="lazy"/>
+        </div></div>
+      </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
-  <div class="flogo">
-    <span class="nico">⬡</span>
-    <span>Classes<strong>Control</strong></span>
-  </div>
+  <div class="flogo"><span class="nico" aria-hidden="true">⬡</span><span>Classes<strong>Control</strong></span></div>
+  <p class="ftag">Sua escola +inteligente. Sua gestão +ágil.</p>
   <p class="fcontact">
     <a href="https://wa.me/5511913733267" target="_blank" rel="noopener noreferrer">WhatsApp +55 11 91373-3267</a>
+    <span class="fsep" aria-hidden="true">·</span>
+    <a class="fig" href="https://www.instagram.com/classescontrol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @classescontrol">
+      <svg aria-hidden="true"><use href="#i-ig"/></svg><span>@classescontrol</span>
+    </a>
+  </p>
+  <p class="flegal">
+    <a href="https://app.classescontrol.com.br/termos-de-uso" target="_blank" rel="noopener noreferrer">Termos de Uso</a>
+    <span class="fsep" aria-hidden="true">·</span>
+    <a href="https://app.classescontrol.com.br/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
   </p>
   <p class="fcopy">© 2026 Classes Control · www.classescontrol.com.br · Todos os direitos reservados</p>
 </footer>
 
-<!-- FLOATING WHATSAPP -->
+<!-- WHATSAPP FLUTUANTE -->
 <a class="fab-wa" href="https://wa.me/5511913733267?text=Ol%C3%A1!%20Tenho%20interesse%20em%20conhecer%20o%20Classes%20Control%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Preciso instalar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. O Classes Control funciona pelo navegador, no computador ou no celular."}},
+    {"@type":"Question","name":"Serve para professor particular ou escola pequena?","acceptedAnswer":{"@type":"Answer","text":"Sim. O sistema atende do professor autônomo a escolas com várias unidades, com aulas presenciais, online ao vivo ou híbridas."}},
+    {"@type":"Question","name":"Como levo meus alunos e professores para o sistema?","acceptedAnswer":{"@type":"Answer","text":"Pela importação por planilha: um arquivo modelo com uma aba por perfil, conferido pelo sistema antes de gravar e com opção de desfazer."}},
+    {"@type":"Question","name":"O dinheiro das mensalidades cai na minha conta?","acceptedAnswer":{"@type":"Answer","text":"Sim. Boleto e Pix são emitidos pela conta da própria escola no Asaas ou no Banco Inter, com baixa automática quando o aluno paga."}},
+    {"@type":"Question","name":"Atende turmas in company?","acceptedAnswer":{"@type":"Answer","text":"Sim. Empresas conveniadas, contrato em nome da empresa, cobrança agrupada por empresa e acesso de consulta para o RH."}},
+    {"@type":"Question","name":"Posso definir as minhas regras de cancelamento e reposição?","acceptedAnswer":{"@type":"Answer","text":"Sim. Na Política de Faltas a escola define prazo, limite mensal, reposição, se conta como falta e se o professor recebe pela aula cancelada."}},
+    {"@type":"Question","name":"Como funciona a demonstração?","acceptedAnswer":{"@type":"Answer","text":"É gratuita e combinada pelo WhatsApp, sem formulário."}}
+  ]
+}
+</script>
+
 <script>
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
 // ===== CURSOR =====
-const cur = document.getElementById('cur');
-const curt = document.getElementById('curt');
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px';
-  cur.style.top = e.clientY + 'px';
-  curt.style.left = e.clientX + 'px';
-  curt.style.top = e.clientY + 'px';
-});
-function bindHover(el){
-  el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
-  el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
-}
-document.querySelectorAll('a,button,input,.fc,.vp,.rc,.flow-step,.cta-image').forEach(bindHover);
-
-// ===== CLÉO — PARALLAX DE MOUSE =====
-(function () {
-  const cleo = document.getElementById('cleo');
-  if (!cleo) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = window.matchMedia('(min-width: 901px)'); // abaixo disso: layout empilhado, sem cursor
-  let frame = null, bound = false;
-
-  function onMove(e) {
-    if (frame) return;                        // throttle: no máximo 1 update por frame
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      const nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
-      const ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
-      cleo.style.setProperty('--cleo-px', (nx * 12).toFixed(2) + 'px'); // no máx. ±12px em X
-      cleo.style.setProperty('--cleo-py', (ny * 8).toFixed(2) + 'px');  // no máx. ±8px em Y
-    });
-  }
-
-  function sync() {
-    const enable = desktop.matches && !reduce.matches;
-    if (enable && !bound) {
-      window.addEventListener('mousemove', onMove, { passive: true });
-      bound = true;
-    } else if (!enable && bound) {
-      window.removeEventListener('mousemove', onMove);
-      if (frame) { cancelAnimationFrame(frame); frame = null; }
-      cleo.style.removeProperty('--cleo-px');
-      cleo.style.removeProperty('--cleo-py');
-      bound = false;
-    }
-  }
-  sync();
-  desktop.addEventListener('change', sync);
-  reduce.addEventListener('change', sync);
-})();
-
-// ===== ORB CANVAS =====
-const cv = document.getElementById('ocanvas');
-const cx = cv.getContext('2d');
-let W, H, time = 0, mx = 0, my = 0;
-
-function resize() {
-  W = cv.width = window.innerWidth;
-  H = cv.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-document.addEventListener('mousemove', e => {
-  mx = (e.clientX / window.innerWidth - .5) * 2;
-  my = (e.clientY / window.innerHeight - .5) * 2;
-});
-
-// Stars
-const stars = Array.from({length: 220}, () => ({
-  x: Math.random(), y: Math.random(),
-  size: Math.random() * 1.4 + .3,
-  a: Math.random() * .45 + .08,
-  t: Math.random() * Math.PI * 2,
-  s: Math.random() * .014 + .004
-}));
-
-// Particles
-function mkP() {
-  return {
-    ang: Math.random() * Math.PI * 2,
-    orb: Math.random() * Math.min(window.innerWidth, window.innerHeight) * .36 + 55,
-    spd: (Math.random() * .0045 + .001) * (Math.random() > .5 ? 1 : -1),
-    z: Math.random() * 2 + .2,
-    a: Math.random() * .55 + .1,
-    sz: Math.random() * 2.4 + .5,
-    tw: Math.random() * Math.PI * 2,
-    ts: Math.random() * .04 + .01,
-    c: Math.random() > .5 ? 0 : 1
-  };
-}
-const parts = Array.from({length: 180}, mkP);
-
-function drawOrb(t) {
-  const ox = W / 2 + mx * 28;
-  const oy = H / 2 + my * 28;
-  const rad = Math.min(W, H) * .2;
-
-  // Ambient glow rings
-  for (let i = 5; i >= 0; i--) {
-    const r = rad * (1.6 + i * .55);
-    const a = .025 - i * .003;
-    const g = cx.createRadialGradient(ox, oy, 0, ox, oy, r);
-    g.addColorStop(0, `rgba(108,99,255,${a + .018})`);
-    g.addColorStop(.5, `rgba(0,212,255,${a})`);
-    g.addColorStop(1, 'transparent');
-    cx.beginPath(); cx.arc(ox, oy, r, 0, Math.PI * 2);
-    cx.fillStyle = g; cx.fill();
-  }
-
-  // Core
-  const cg = cx.createRadialGradient(ox - rad*.3, oy - rad*.3, 0, ox, oy, rad);
-  cg.addColorStop(0, 'rgba(200,180,255,.14)');
-  cg.addColorStop(.35, 'rgba(108,99,255,.1)');
-  cg.addColorStop(.7, 'rgba(0,212,255,.05)');
-  cg.addColorStop(1, 'transparent');
-  cx.beginPath(); cx.arc(ox, oy, rad, 0, Math.PI * 2);
-  cx.fillStyle = cg; cx.fill();
-
-  // Rings
-  [[1.2, .5, t*.32, '108,99,255'], [1.6, .65, -t*.22, '0,212,255'], [1.95, .72, t*.16, '255,0,110']].forEach(([rx, ry, ang, col]) => {
-    const r = rad * rx;
-    cx.save();
-    cx.translate(ox, oy);
-    cx.rotate(ang);
-    cx.scale(1, ry);
-    const lg = cx.createLinearGradient(-r, 0, r, 0);
-    lg.addColorStop(0, `rgba(${col},0)`);
-    lg.addColorStop(.3, `rgba(${col},.5)`);
-    lg.addColorStop(.5, `rgba(${col},.85)`);
-    lg.addColorStop(.7, `rgba(${col},.5)`);
-    lg.addColorStop(1, `rgba(${col},0)`);
-    cx.beginPath();
-    cx.ellipse(0, 0, r, r * .04, 0, 0, Math.PI * 2);
-    cx.strokeStyle = lg; cx.lineWidth = 1.5; cx.stroke();
-    cx.restore();
+if (finePointer.matches) {
+  const cur = document.getElementById('cur');
+  const curt = document.getElementById('curt');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = curt.style.left = e.clientX + 'px';
+    cur.style.top = curt.style.top = e.clientY + 'px';
+  }, { passive: true });
+  document.querySelectorAll('a,button,summary,.rc,.tlist li,.scard,.seci,.shot').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
   });
 }
 
-function animate() {
-  cx.clearRect(0, 0, W, H);
-  time += .01;
-
-  // Stars
-  stars.forEach(s => {
-    s.t += s.s;
-    const a = s.a * (.5 + .5 * Math.sin(s.t));
-    cx.beginPath();
-    cx.arc(s.x * W + mx * s.size, s.y * H + my * s.size * .5, s.size, 0, Math.PI * 2);
-    cx.fillStyle = `rgba(200,200,255,${a})`; cx.fill();
-  });
-
-  drawOrb(time);
-
-  // Particles
-  parts.forEach(p => {
-    p.ang += p.spd;
-    p.tw += p.ts;
-    const par = p.z * .04;
-    const px = W/2 + Math.cos(p.ang) * p.orb + mx * p.orb * par;
-    const py = H/2 + Math.sin(p.ang) * p.orb * .5 + my * p.orb * par * .5;
-    const a = p.a * (.55 + .45 * Math.sin(p.tw));
-    cx.beginPath();
-    cx.arc(px, py, p.sz, 0, Math.PI * 2);
-    cx.fillStyle = p.c === 0 ? `rgba(108,99,255,${a})` : `rgba(0,212,255,${a})`;
-    cx.fill();
-  });
-
-  // Grid
-  cx.strokeStyle = 'rgba(108,99,255,.035)'; cx.lineWidth = 1;
-  for (let i = 0; i <= 12; i++) {
-    cx.beginPath(); cx.moveTo(W/12*i, 0); cx.lineTo(W/12*i, H); cx.stroke();
-  }
-  for (let i = 0; i <= 8; i++) {
-    cx.beginPath(); cx.moveTo(0, H/8*i); cx.lineTo(W, H/8*i); cx.stroke();
-  }
-
-  requestAnimationFrame(animate);
-}
-animate();
+// ===== NAV AO ROLAR =====
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // ===== SCROLL REVEAL =====
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => {
-    if (e.isIntersecting) {
-      const d = parseInt(e.target.dataset.d || 0);
-      setTimeout(() => e.target.classList.add('vis'), d);
-      obs.unobserve(e.target);
-    }
+    if (!e.isIntersecting) return;
+    const d = parseInt(e.target.dataset.d || 0, 10);
+    setTimeout(() => e.target.classList.add('vis'), d);
+    obs.unobserve(e.target);
   });
-}, {threshold: .1, rootMargin: '0px 0px -50px 0px'});
-document.querySelectorAll('.fc,.vp,.rc,.flow-step,.cta-image').forEach(el => obs.observe(el));
+}, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
 
-// ===== COUNTERS =====
+// ===== CONTADORES =====
 function counter(el, target) {
+  if (reduceMotion.matches) { el.textContent = target; return; }
   let start = null;
   const step = ts => {
     if (!start) start = ts;
     const p = Math.min((ts - start) / 1400, 1);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(e * target);
+    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
 const sobs = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting) {
-    document.querySelectorAll('.snum').forEach(el => counter(el, parseInt(el.dataset.t)));
-    sobs.disconnect();
+  if (!entries[0].isIntersecting) return;
+  document.querySelectorAll('.snum').forEach(el => counter(el, parseInt(el.dataset.t, 10)));
+  sobs.disconnect();
+}, { threshold: .5 });
+sobs.observe(document.getElementById('hstats'));
+
+// ===== ABAS DE RECURSOS =====
+(function () {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
   }
-}, {threshold: .5});
-sobs.observe(document.querySelector('.hstats'));
-
-// ===== CARD TILT =====
-document.querySelectorAll('.fc').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5;
-    const y = (e.clientY - r.top) / r.height - .5;
-    card.style.transform = `translateY(-6px) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
-    card.style.transition = 'transform .1s ease';
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      let n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(tabs[n], true); }
+    });
   });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-    card.style.transition = 'all .4s cubic-bezier(.16,1,.3,1)';
-  });
-});
+})();
 
-// ===== SMOOTH ANCHORS =====
+// ===== ÂNCORAS SUAVES =====
 document.querySelectorAll('a[href^="#"]').forEach(a =>
   a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
     e.preventDefault();
-    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+    target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   })
 );
 
-// ===== LOGO GLITCH =====
-document.querySelectorAll('.nlogo,.flogo').forEach(logo => {
-  setInterval(() => {
-    if (Math.random() > .96) {
-      logo.style.textShadow = '2px 0 #ff006e,-2px 0 #00d4ff';
-      setTimeout(() => { logo.style.textShadow = ''; }, 75);
+// ===== CLÉO — PARALLAX DE MOUSE =====
+(function () {
+  const cleo = document.getElementById('cleo');
+  if (!cleo) return;
+  const desktop = window.matchMedia('(min-width: 901px)');
+  let frame = null, bound = false;
+  function onMove(e) {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      const nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+      cleo.style.setProperty('--cleo-px', (nx * 12).toFixed(2) + 'px');
+      cleo.style.setProperty('--cleo-py', (ny * 8).toFixed(2) + 'px');
+    });
+  }
+  function sync() {
+    const enable = desktop.matches && !reduceMotion.matches;
+    if (enable && !bound) { window.addEventListener('mousemove', onMove, { passive: true }); bound = true; }
+    else if (!enable && bound) {
+      window.removeEventListener('mousemove', onMove);
+      cleo.style.removeProperty('--cleo-px'); cleo.style.removeProperty('--cleo-py');
+      bound = false;
     }
-  }, 1200);
-});
+  }
+  sync();
+  desktop.addEventListener('change', sync);
+  reduceMotion.addEventListener('change', sync);
+})();
+
+// ===== CANVAS DO HERO (estrelas, órbita e partículas) =====
+(function () {
+  const cv = document.getElementById('ocanvas');
+  const hero = cv.parentElement;
+  const cx = cv.getContext('2d');
+  let W, H, time = 0, mx = 0, my = 0, running = true;
+  function resize() { W = cv.width = hero.offsetWidth; H = cv.height = hero.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - .5) * 2;
+    my = (e.clientY / window.innerHeight - .5) * 2;
+  }, { passive: true });
+  const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), size: Math.random() * 1.4 + .3, a: Math.random() * .45 + .08, t: Math.random() * Math.PI * 2, s: Math.random() * .014 + .004 }));
+  const parts = Array.from({ length: 120 }, () => ({ ang: Math.random() * Math.PI * 2, orb: Math.random() * .32 + .12, spd: (Math.random() * .0045 + .001) * (Math.random() > .5 ? 1 : -1), z: Math.random() * 2 + .2, a: Math.random() * .5 + .1, sz: Math.random() * 2.2 + .5, tw: Math.random() * Math.PI * 2, ts: Math.random() * .04 + .01, c: Math.random() > .5 }));
+  function frame() {
+    cx.clearRect(0, 0, W, H);
+    time += .01;
+    const ox = (W > 900 ? W * .72 : W / 2) + mx * 24;
+    const oy = (W > 900 ? H / 2 : H * .72) + my * 24;
+    const base = Math.min(W, H);
+    stars.forEach(s => {
+      s.t += s.s;
+      cx.beginPath();
+      cx.arc(s.x * W + mx * s.size, s.y * H + my * s.size * .5, s.size, 0, Math.PI * 2);
+      cx.fillStyle = `rgba(200,200,255,${s.a * (.5 + .5 * Math.sin(s.t))})`;
+      cx.fill();
+    });
+    const rad = base * .22;
+    [[1.25, .5, time * .32, '108,99,255'], [1.65, .65, -time * .22, '0,212,255'], [2, .72, time * .16, '255,0,110']].forEach(([rx, ry, ang, col]) => {
+      const r = rad * rx;
+      cx.save(); cx.translate(ox, oy); cx.rotate(ang); cx.scale(1, ry);
+      const lg = cx.createLinearGradient(-r, 0, r, 0);
+      lg.addColorStop(0, `rgba(${col},0)`); lg.addColorStop(.5, `rgba(${col},.7)`); lg.addColorStop(1, `rgba(${col},0)`);
+      cx.beginPath(); cx.ellipse(0, 0, r, r * .04, 0, 0, Math.PI * 2);
+      cx.strokeStyle = lg; cx.lineWidth = 1.5; cx.stroke(); cx.restore();
+    });
+    parts.forEach(p => {
+      p.ang += p.spd; p.tw += p.ts;
+      const orb = p.orb * base * 1.4, par = p.z * .04;
+      const px = ox + Math.cos(p.ang) * orb + mx * orb * par;
+      const py = oy + Math.sin(p.ang) * orb * .5 + my * orb * par * .5;
+      cx.beginPath(); cx.arc(px, py, p.sz, 0, Math.PI * 2);
+      cx.fillStyle = p.c ? `rgba(108,99,255,${p.a * (.55 + .45 * Math.sin(p.tw))})` : `rgba(0,212,255,${p.a * (.55 + .45 * Math.sin(p.tw))})`;
+      cx.fill();
+    });
+    if (running && !reduceMotion.matches) requestAnimationFrame(frame);
+  }
+  // pausa quando o hero sai da tela (economiza bateria)
+  new IntersectionObserver(([e]) => {
+    const was = running; running = e.isIntersecting;
+    if (running && !was) requestAnimationFrame(frame);
+  }).observe(hero);
+  frame();
+})();
+
+// ===== GLITCH DO LOGO =====
+if (!reduceMotion.matches) {
+  document.querySelectorAll('.nlogo,.flogo').forEach(logo => {
+    setInterval(() => {
+      if (Math.random() > .96) {
+        logo.style.textShadow = '2px 0 #ff006e,-2px 0 #00d4ff';
+        setTimeout(() => { logo.style.textShadow = ''; }, 75);
+      }
+    }, 1200);
+  });
+}
 </script>
 </body>
 </html>
